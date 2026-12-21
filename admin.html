@@ -832,6 +832,147 @@
         .toast.warning .toast-dot { background: var(--ios-orange); }
         .toast.info .toast-dot { background: var(--ios-blue); }
 
+        /* MODE LIBUR CARD & iOS SWITCH */
+        .holiday-card {
+            padding: 13px 15px;
+            margin-bottom: 14px;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .holiday-card.is-active {
+            border-color: var(--ios-orange-border);
+            background: linear-gradient(180deg, var(--ios-orange-soft) 0%, var(--ios-card) 82%);
+            box-shadow: 0 0 0 2px var(--ios-orange-soft), var(--ios-card-shadow);
+        }
+        .holiday-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .holiday-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+            flex: 1;
+        }
+        .holiday-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--ios-green-soft);
+            border: 0.5px solid var(--ios-green-border);
+            display: grid;
+            place-items: center;
+            font-size: 1.12rem;
+            flex-shrink: 0;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .holiday-card.is-active .holiday-icon {
+            background: var(--ios-orange-soft);
+            border-color: var(--ios-orange-border);
+        }
+        .holiday-meta { min-width: 0; }
+        .holiday-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: var(--ios-text);
+        }
+        .holiday-pill {
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--ios-fill);
+            color: var(--ios-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .holiday-card.is-active .holiday-pill {
+            background: var(--ios-orange);
+            color: #FFFFFF;
+        }
+        .holiday-sub {
+            margin: 2px 0 0;
+            font-size: 0.74rem;
+            color: var(--ios-text-secondary);
+            line-height: 1.35;
+        }
+        .holiday-card.is-active .holiday-sub {
+            color: var(--ios-orange-text);
+            font-weight: 500;
+        }
+        .ios-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+        .ios-switch input { opacity: 0; width: 0; height: 0; }
+        .ios-slider {
+            position: absolute;
+            inset: 0;
+            background: var(--ios-fill-strong);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.25s var(--spring), opacity 0.2s;
+        }
+        .ios-slider::before {
+            content: "";
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            left: 2px;
+            top: 2px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), 0 1px 1px rgba(0, 0, 0, 0.08);
+            transition: transform 0.28s var(--spring);
+        }
+        .ios-switch input:checked + .ios-slider { background: var(--ios-orange); }
+        .ios-switch input:checked + .ios-slider::before { transform: translateX(20px); }
+        .ios-switch input:disabled + .ios-slider { opacity: 0.55; cursor: wait; }
+        .holiday-note-row {
+            display: none;
+            margin-top: 11px;
+            padding-top: 11px;
+            border-top: 0.5px solid var(--ios-orange-border);
+        }
+        .holiday-card.is-active .holiday-note-row { display: block; animation: fadeIn 0.2s ease-out; }
+        .holiday-note-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .holiday-note-form input {
+            flex: 1;
+            min-width: 0;
+            height: 34px;
+            padding: 0 11px;
+            border-radius: 10px;
+            border: 0.5px solid var(--ios-input-border);
+            background: var(--ios-card);
+            color: var(--ios-text);
+            font-family: inherit;
+            font-size: 0.81rem;
+        }
+        .holiday-note-form input:focus {
+            outline: none;
+            border-color: var(--ios-orange);
+            box-shadow: 0 0 0 3px var(--ios-orange-soft);
+        }
+        .holiday-updated {
+            margin-top: 6px;
+            font-size: 0.7rem;
+            color: var(--ios-text-secondary);
+        }
+
         .footer-credit {
             text-align: center;
             margin: 26px 0 8px;
@@ -933,6 +1074,37 @@
     </header>
 
     <main class="main-wrap">
+
+        <!-- MODE LIBUR (PENGINGAT TELEGRAM) -->
+        <section class="card holiday-card" id="holidayCard" aria-label="Pengaturan Mode Libur">
+            <div class="holiday-row">
+                <div class="holiday-left">
+                    <div class="holiday-icon" id="holidayIcon" aria-hidden="true">🔔</div>
+                    <div class="holiday-meta">
+                        <div class="holiday-title">
+                            <span>Mode Libur Sekolah</span>
+                            <span class="holiday-pill" id="holidayBadge">Nonaktif</span>
+                        </div>
+                        <p class="holiday-sub" id="holidayStatusText">Pengingat isi jurnal di Telegram berjalan normal.</p>
+                    </div>
+                </div>
+                <label class="ios-switch" title="Aktifkan/nonaktifkan pengingat jurnal Telegram saat libur panjang">
+                    <input type="checkbox" id="toggleModeLibur" onchange="onToggleModeLibur(this.checked)" aria-label="Aktifkan Mode Libur">
+                    <span class="ios-slider"></span>
+                </label>
+            </div>
+            <div class="holiday-note-row" id="holidayNoteRow">
+                <div class="holiday-note-form">
+                    <input type="text" id="inputKetLibur" placeholder="Keterangan libur (opsional, mis. Libur Semester Ganjil)" maxlength="120" onkeydown="if(event.key==='Enter'){event.preventDefault();simpanKeteranganLibur();}">
+                    <button type="button" class="btn btn-warning btn-sm" id="btnSimpanKetLibur" onclick="simpanKeteranganLibur()">Simpan</button>
+                </div>
+                <div class="holiday-updated" id="holidayUpdatedAt"></div>
+            </div>
+            <div class="notice-bar" id="holidayBackendNotice" style="margin:10px 0 0;">
+                <span>⚠️</span>
+                <span>Backend Apps Script belum mendukung <b>Mode Libur</b>. Deploy ulang <code>code.gs</code> terbaru agar toggle tersimpan ke server &amp; menghentikan pengingat Telegram.</span>
+            </div>
+        </section>
 
         <!-- SEARCH -->
         <div class="search-wrap" id="searchContainer">
@@ -1310,6 +1482,9 @@
         let aksiConfirmTertunda = null;
         let chartKemangkiranInstance = null;
         let lastStatData = null;
+        let modeLiburState = { aktif: false, keterangan: "", updatedAt: "" };
+        let modeLiburSaving = false;
+        let modeLiburSupported = true;
 
         /* =========================================================
            TEMA (LIGHT / DARK — SINKRON DENGAN index.html)
@@ -1692,7 +1867,119 @@
             dbSiswa = Array.isArray(db.murid) ? db.murid.map(normalizeSiswa).filter(x => x.nama) : [];
             dbGuru = Array.isArray(db.guru) ? db.guru.map(normalizeGuru).filter(x => x.kode) : [];
             dbRoster = Array.isArray(db.roster) ? db.roster.map(normalizeRoster).filter(x => x.hari) : [];
+            if (db.modeLibur && typeof db.modeLibur === "object") {
+                modeLiburSupported = true;
+                renderModeLiburUI(db.modeLibur);
+            }
             sortSiswa(); sortGuru(); sortRoster();
+        }
+
+        function renderModeLiburUI(state) {
+            modeLiburState = {
+                aktif: Boolean(state && state.aktif),
+                keterangan: String((state && state.keterangan) || "").trim(),
+                updatedAt: String((state && state.updatedAt) || "").trim()
+            };
+
+            const card = document.getElementById("holidayCard");
+            const icon = document.getElementById("holidayIcon");
+            const badge = document.getElementById("holidayBadge");
+            const statusText = document.getElementById("holidayStatusText");
+            const toggle = document.getElementById("toggleModeLibur");
+            const ketInput = document.getElementById("inputKetLibur");
+            const updatedEl = document.getElementById("holidayUpdatedAt");
+            const notice = document.getElementById("holidayBackendNotice");
+
+            card.classList.toggle("is-active", modeLiburState.aktif);
+            icon.textContent = modeLiburState.aktif ? "🏖️" : "🔔";
+            badge.textContent = modeLiburState.aktif ? "Aktif" : "Nonaktif";
+            toggle.checked = modeLiburState.aktif;
+
+            if (modeLiburState.aktif) {
+                statusText.textContent = modeLiburState.keterangan
+                    ? `Pengingat Telegram dijeda • ${modeLiburState.keterangan}`
+                    : "Pengingat isi jurnal di Telegram dijeda sementara.";
+            } else {
+                statusText.textContent = "Pengingat isi jurnal di Telegram berjalan normal.";
+            }
+
+            if (document.activeElement !== ketInput) {
+                ketInput.value = modeLiburState.keterangan;
+            }
+            updatedEl.textContent = modeLiburState.updatedAt
+                ? `Terakhir diperbarui: ${modeLiburState.updatedAt}`
+                : "";
+            notice.classList.toggle("show", !modeLiburSupported);
+        }
+
+        function syncModeLiburCache(state) {
+            const cached = readJSON(STORAGE_KEYS.DB, null);
+            if (cached && typeof cached === "object") {
+                cached.modeLibur = state;
+                writeJSON(STORAGE_KEYS.DB, cached);
+            }
+        }
+
+        async function onToggleModeLibur(checked) {
+            if (modeLiburSaving) return;
+            const ket = checked ? document.getElementById("inputKetLibur").value.trim() : "";
+            await kirimModeLibur(checked, ket, false);
+        }
+
+        async function simpanKeteranganLibur() {
+            if (modeLiburSaving) return;
+            const ket = document.getElementById("inputKetLibur").value.trim();
+            await kirimModeLibur(true, ket, true);
+        }
+
+        async function kirimModeLibur(aktif, keterangan, isNoteUpdate) {
+            const toggle = document.getElementById("toggleModeLibur");
+            const btnSave = document.getElementById("btnSimpanKetLibur");
+            modeLiburSaving = true;
+            toggle.disabled = true;
+            if (btnSave) {
+                btnSave.disabled = true;
+                if (isNoteUpdate) btnSave.textContent = "Menyimpan...";
+            }
+
+            try {
+                const res = await sendPostPayload({
+                    tipe: "set_mode_libur",
+                    aktif: Boolean(aktif),
+                    keterangan: String(keterangan || "").trim()
+                });
+                if (!res || typeof res !== "object") throw new Error("Respon server tidak valid.");
+                if (res.status === "error") {
+                    if (/tidak dikenali/i.test(res.message || "")) {
+                        modeLiburSupported = false;
+                        renderModeLiburUI(modeLiburState);
+                        showToast("Deploy ulang code.gs terbaru agar Mode Libur aktif.", "warning");
+                        return;
+                    }
+                    throw new Error(res.message || "Gagal menyimpan Mode Libur.");
+                }
+                const nextState = res.modeLibur || { aktif: Boolean(aktif), keterangan: aktif ? keterangan : "", updatedAt: "" };
+                modeLiburSupported = true;
+                renderModeLiburUI(nextState);
+                syncModeLiburCache(nextState);
+                showToast(
+                    isNoteUpdate
+                        ? "Keterangan Mode Libur tersimpan."
+                        : (res.message || (nextState.aktif ? "Mode Libur diaktifkan." : "Mode Libur dinonaktifkan.")),
+                    nextState.aktif ? "warning" : "success"
+                );
+            } catch (err) {
+                toggle.checked = modeLiburState.aktif;
+                renderModeLiburUI(modeLiburState);
+                showToast("Gagal memperbarui Mode Libur: " + (err.message || err), "error");
+            } finally {
+                modeLiburSaving = false;
+                toggle.disabled = false;
+                if (btnSave) {
+                    btnSave.disabled = false;
+                    btnSave.textContent = "Simpan";
+                }
+            }
         }
 
         async function muatSemuaData(manual) {
@@ -1727,7 +2014,9 @@
                 let db = await fetchDatabaseBackend();
                 if (!db || db.status === "error") throw new Error((db && db.message) || "Respon tidak valid");
                 writeJSON(STORAGE_KEYS.DB, db);
+                modeLiburSupported = Boolean(db.modeLibur && typeof db.modeLibur === "object");
                 applyDatabaseObject(db);
+                if (!modeLiburSupported) renderModeLiburUI(modeLiburState);
                 source = "cloud";
                 const jam = db.updatedAt ? db.updatedAt.split(" ")[1] : new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
                 setSyncStatus("online", "Sinkron " + jam);

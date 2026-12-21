@@ -4,34 +4,103 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBarStyle">
     <meta name="apple-mobile-web-app-title" content="Jurnal SRT 3">
-    <meta name="theme-color" content="#F2F2F7">
+    <meta name="theme-color" content="#F2F2F7" id="metaThemeColor">
     <meta name="mobile-web-app-capable" content="yes">
 
     <title>Jurnal Harian Digital SRT 3 Provinsi Sul-Sel</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("srt3_theme_mode");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+                var mc = document.getElementById("metaThemeColor");
+                if (mc) mc.setAttribute("content", theme === "dark" ? "#000000" : "#F2F2F7");
+                var sb = document.getElementById("metaStatusBarStyle");
+                if (sb) sb.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
+            } catch (e) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
+            color-scheme: light;
             --ios-bg: #F2F2F7;
             --ios-card: #FFFFFF;
+            --ios-surface-sub: #FAFAFC;
+            --ios-preview-bg: #F9F9FB;
+            --ios-input-bg: #F2F2F7;
+            --ios-input-focus-bg: #FFFFFF;
             --ios-glass: rgba(242, 242, 247, 0.82);
             --ios-glass-card: rgba(255, 255, 255, 0.88);
+            --ios-lock-border: rgba(255, 255, 255, 0.85);
+            --ios-lock-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255,255,255,0.9) inset;
+            --ios-lock-grad-1: rgba(0, 122, 255, 0.18);
+            --ios-lock-grad-2: rgba(88, 86, 214, 0.16);
+            --ios-pass-bg: rgba(255, 255, 255, 0.92);
+            --ios-card-border: rgba(60, 60, 67, 0.07);
+            --ios-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.03);
+            --ios-chip-bg: rgba(255, 255, 255, 0.88);
+            --ios-pill-bg: rgba(255, 255, 255, 0.78);
+            --ios-thumb-bg: #FFFFFF;
+            --ios-dialog-bg: rgba(255, 255, 255, 0.96);
+            --ios-toast-bg: rgba(28, 28, 30, 0.90);
+            --ios-overlay-bg: rgba(0, 0, 0, 0.36);
+            --ios-rekap-active: #F7F7FA;
+            --ios-queue-bg: rgba(88, 86, 214, 0.08);
+            --ios-queue-border: rgba(88, 86, 214, 0.22);
+            --ios-queue-item-bg: #FFFFFF;
+            --ios-mapel-bg: rgba(0, 122, 255, 0.07);
+            --ios-mapel-border: rgba(0, 122, 255, 0.18);
+            --ios-mapel-empty-border: rgba(60, 60, 67, 0.22);
+            --ios-upload-bg: rgba(0, 122, 255, 0.04);
+            --ios-upload-border: rgba(0, 122, 255, 0.35);
+            --ios-upload-active: rgba(0, 122, 255, 0.09);
             --ios-blue: #007AFF;
             --ios-blue-dark: #0062CC;
+            --ios-blue-soft: rgba(0, 122, 255, 0.13);
+            --ios-blue-border: rgba(0, 122, 255, 0.28);
             --ios-indigo: #5856D6;
+            --ios-indigo-soft: rgba(88, 86, 214, 0.11);
+            --ios-indigo-border: rgba(88, 86, 214, 0.22);
             --ios-purple: #AF52DE;
             --ios-green: #34C759;
             --ios-green-dark: #248A3D;
+            --ios-green-text: #1E7E34;
+            --ios-green-soft: rgba(52, 199, 89, 0.14);
+            --ios-green-border: rgba(52, 199, 89, 0.28);
             --ios-orange: #FF9500;
+            --ios-orange-text: #9A5B00;
+            --ios-orange-deep: #B25E00;
+            --ios-orange-warn: #8A4F00;
+            --ios-orange-soft: rgba(255, 149, 0, 0.14);
+            --ios-orange-border: rgba(255, 149, 0, 0.28);
             --ios-red: #FF3B30;
+            --ios-red-text: #C41E15;
+            --ios-red-soft: rgba(255, 59, 48, 0.14);
+            --ios-red-border: rgba(255, 59, 48, 0.30);
+            --ios-pink-text: #D70040;
+            --ios-avatar-l-bg: rgba(0, 122, 255, 0.10);
+            --ios-avatar-p-bg: rgba(255, 45, 85, 0.10);
             --ios-gray: #8E8E93;
             --ios-fill: rgba(118, 118, 128, 0.12);
+            --ios-fill-strong: rgba(118, 118, 128, 0.16);
             --ios-sep: rgba(60, 60, 67, 0.14);
+            --ios-input-border: rgba(60, 60, 67, 0.12);
+            --ios-pill-border: rgba(60, 60, 67, 0.10);
             --ios-text: #1C1C1E;
             --ios-text-secondary: rgba(60, 60, 67, 0.65);
+            --ios-grabber: rgba(60, 60, 67, 0.26);
+            --ios-switch-off: rgba(120, 120, 128, 0.24);
+            --ios-disabled-bg: #C7C7CC;
+            --ios-disabled-text: #FFFFFF;
+            --ios-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238E8E93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+            --ios-chevron-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23636366' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
             --radius-card: 18px;
             --radius-control: 12px;
             --spring: cubic-bezier(0.32, 0.72, 0, 1);
@@ -39,6 +108,81 @@
             --safe-bottom: env(safe-area-inset-bottom, 0px);
             --safe-left: env(safe-area-inset-left, 0px);
             --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --ios-bg: #000000;
+            --ios-card: #1C1C1E;
+            --ios-surface-sub: #242426;
+            --ios-preview-bg: #242426;
+            --ios-input-bg: #2C2C2E;
+            --ios-input-focus-bg: #323236;
+            --ios-glass: rgba(22, 22, 24, 0.80);
+            --ios-glass-card: rgba(28, 28, 30, 0.86);
+            --ios-lock-border: rgba(255, 255, 255, 0.12);
+            --ios-lock-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255,255,255,0.08) inset;
+            --ios-lock-grad-1: rgba(10, 132, 255, 0.24);
+            --ios-lock-grad-2: rgba(94, 92, 230, 0.22);
+            --ios-pass-bg: rgba(44, 44, 46, 0.92);
+            --ios-card-border: rgba(255, 255, 255, 0.08);
+            --ios-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
+            --ios-chip-bg: rgba(44, 44, 46, 0.90);
+            --ios-pill-bg: rgba(44, 44, 46, 0.88);
+            --ios-thumb-bg: #3A3A3C;
+            --ios-dialog-bg: rgba(28, 28, 30, 0.96);
+            --ios-toast-bg: rgba(44, 44, 46, 0.94);
+            --ios-overlay-bg: rgba(0, 0, 0, 0.62);
+            --ios-rekap-active: #2C2C2E;
+            --ios-queue-bg: rgba(94, 92, 230, 0.16);
+            --ios-queue-border: rgba(125, 122, 255, 0.36);
+            --ios-queue-item-bg: #2C2C2E;
+            --ios-mapel-bg: rgba(10, 132, 255, 0.16);
+            --ios-mapel-border: rgba(10, 132, 255, 0.34);
+            --ios-mapel-empty-border: rgba(235, 235, 245, 0.20);
+            --ios-upload-bg: rgba(10, 132, 255, 0.08);
+            --ios-upload-border: rgba(10, 132, 255, 0.42);
+            --ios-upload-active: rgba(10, 132, 255, 0.16);
+            --ios-blue: #0A84FF;
+            --ios-blue-dark: #64D2FF;
+            --ios-blue-soft: rgba(10, 132, 255, 0.22);
+            --ios-blue-border: rgba(100, 210, 255, 0.38);
+            --ios-indigo: #7D7AFF;
+            --ios-indigo-soft: rgba(125, 122, 255, 0.20);
+            --ios-indigo-border: rgba(125, 122, 255, 0.36);
+            --ios-purple: #BF5AF2;
+            --ios-green: #30D158;
+            --ios-green-dark: #30D158;
+            --ios-green-text: #4AE06E;
+            --ios-green-soft: rgba(48, 209, 88, 0.20);
+            --ios-green-border: rgba(48, 209, 88, 0.38);
+            --ios-orange: #FF9F0A;
+            --ios-orange-text: #FFB340;
+            --ios-orange-deep: #FFB340;
+            --ios-orange-warn: #FFBD59;
+            --ios-orange-soft: rgba(255, 159, 10, 0.20);
+            --ios-orange-border: rgba(255, 179, 64, 0.38);
+            --ios-red: #FF453A;
+            --ios-red-text: #FF6961;
+            --ios-red-soft: rgba(255, 69, 58, 0.22);
+            --ios-red-border: rgba(255, 105, 97, 0.40);
+            --ios-pink-text: #FF6482;
+            --ios-avatar-l-bg: rgba(10, 132, 255, 0.22);
+            --ios-avatar-p-bg: rgba(255, 55, 95, 0.22);
+            --ios-gray: #98989D;
+            --ios-fill: rgba(118, 118, 128, 0.24);
+            --ios-fill-strong: rgba(118, 118, 128, 0.34);
+            --ios-sep: rgba(84, 84, 88, 0.55);
+            --ios-input-border: rgba(255, 255, 255, 0.12);
+            --ios-pill-border: rgba(255, 255, 255, 0.10);
+            --ios-text: #F2F2F7;
+            --ios-text-secondary: rgba(235, 235, 245, 0.62);
+            --ios-grabber: rgba(235, 235, 245, 0.30);
+            --ios-switch-off: rgba(120, 120, 128, 0.42);
+            --ios-disabled-bg: #3A3A3C;
+            --ios-disabled-text: rgba(235, 235, 245, 0.45);
+            --ios-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2398989D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+            --ios-chevron-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23EBEBF5' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
         }
 
         * {
@@ -55,6 +199,12 @@
             -webkit-font-smoothing: antialiased;
             min-height: 100dvh;
             overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.22s ease;
+        }
+
+        select option {
+            background-color: var(--ios-card);
+            color: var(--ios-text);
         }
 
         /* LOCK SCREEN */
@@ -67,15 +217,21 @@
             justify-content: center;
             padding: 24px;
             background:
-                radial-gradient(circle at 18% 20%, rgba(0, 122, 255, 0.18), transparent 45%),
-                radial-gradient(circle at 82% 80%, rgba(88, 86, 214, 0.16), transparent 48%),
-                #F2F2F7;
-            transition: opacity 0.35s var(--spring), transform 0.35s var(--spring);
+                radial-gradient(circle at 18% 20%, var(--ios-lock-grad-1), transparent 45%),
+                radial-gradient(circle at 82% 80%, var(--ios-lock-grad-2), transparent 48%),
+                var(--ios-bg);
+            transition: opacity 0.35s var(--spring), transform 0.35s var(--spring), background-color 0.25s ease;
         }
         .lock-screen.hidden {
             opacity: 0;
             pointer-events: none;
             transform: scale(1.03);
+        }
+        .lock-theme-btn {
+            position: absolute;
+            top: calc(16px + var(--safe-top));
+            right: calc(16px + var(--safe-right));
+            z-index: 2001;
         }
         .lock-card {
             width: 100%;
@@ -83,11 +239,12 @@
             background: var(--ios-glass-card);
             backdrop-filter: saturate(180%) blur(28px);
             -webkit-backdrop-filter: saturate(180%) blur(28px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--ios-lock-border);
             border-radius: 28px;
             padding: 32px 24px 26px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255,255,255,0.9) inset;
+            box-shadow: var(--ios-lock-shadow);
             text-align: center;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .lock-card.shake {
             animation: iosShake 0.42s cubic-bezier(.36,.07,.19,.97);
@@ -131,16 +288,17 @@
             font-size: 1rem;
             letter-spacing: 0.04em;
             text-align: center;
-            border: 1px solid rgba(60,60,67,0.12);
+            border: 1px solid var(--ios-input-border);
             border-radius: 14px;
-            background: rgba(255,255,255,0.92);
+            background: var(--ios-pass-bg);
             color: var(--ios-text);
             outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
+        .pass-input::placeholder { color: var(--ios-text-secondary); }
         .pass-input:focus {
             border-color: var(--ios-blue);
-            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14);
+            box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.16);
         }
         .pass-eye {
             position: absolute;
@@ -162,7 +320,7 @@
             min-height: 18px;
             font-size: 0.8rem;
             font-weight: 500;
-            color: var(--ios-red);
+            color: var(--ios-red-text);
             margin-bottom: 10px;
         }
 
@@ -189,6 +347,7 @@
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
             border-bottom: 0.5px solid var(--ios-sep);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .navbar-inner {
             max-width: 780px;
@@ -199,6 +358,12 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+        }
+        .nav-icon-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
         }
         .brand-block h1 {
             margin: 0;
@@ -227,7 +392,7 @@
             font-weight: 600;
             padding: 2px 8px;
             border-radius: 999px;
-            background: rgba(255,255,255,0.78);
+            background: var(--ios-pill-bg);
             border: 0.5px solid var(--ios-sep);
             color: var(--ios-text-secondary);
         }
@@ -261,36 +426,36 @@
             font-size: 0.78rem;
             font-weight: 600;
             border: 0.5px solid var(--ios-sep);
-            background: rgba(255, 255, 255, 0.88);
+            background: var(--ios-chip-bg);
             color: var(--ios-text);
             text-decoration: none;
             cursor: pointer;
             white-space: nowrap;
             font-family: inherit;
-            transition: transform 0.16s var(--spring), background 0.18s;
+            transition: transform 0.16s var(--spring), background-color 0.18s, border-color 0.18s;
         }
         .chip-btn:active { transform: scale(0.94); }
-        .chip-btn.chip-rekap { color: #B25E00; background: rgba(255, 149, 0, 0.12); border-color: rgba(255, 149, 0, 0.24); }
-        .chip-btn.chip-sheet { color: #1E7E34; background: rgba(52, 199, 89, 0.12); border-color: rgba(52, 199, 89, 0.24); }
-        .chip-btn.chip-admin { color: var(--ios-indigo); background: rgba(88, 86, 214, 0.11); border-color: rgba(88, 86, 214, 0.22); }
+        .chip-btn.chip-rekap { color: var(--ios-orange-deep); background: var(--ios-orange-soft); border-color: var(--ios-orange-border); }
+        .chip-btn.chip-sheet { color: var(--ios-green-text); background: var(--ios-green-soft); border-color: var(--ios-green-border); }
+        .chip-btn.chip-admin { color: var(--ios-indigo); background: var(--ios-indigo-soft); border-color: var(--ios-indigo-border); }
         .chip-btn.chip-sync.spinning .sync-icon { display: inline-block; animation: spin 0.8s linear infinite; }
         @keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
-        .btn-lock-icon {
+        .btn-icon-circle {
             width: 34px;
             height: 34px;
             border-radius: 50%;
             border: 0.5px solid var(--ios-sep);
-            background: rgba(255, 255, 255, 0.88);
+            background: var(--ios-chip-bg);
             color: var(--ios-text-secondary);
             display: grid;
             place-items: center;
             cursor: pointer;
-            font-size: 0.9rem;
-            transition: transform 0.15s var(--spring);
+            font-size: 0.92rem;
+            transition: transform 0.15s var(--spring), background-color 0.2s, border-color 0.2s;
             flex-shrink: 0;
         }
-        .btn-lock-icon:active { transform: scale(0.9); }
+        .btn-icon-circle:active { transform: scale(0.9); }
 
         /* MAIN WRAP */
         .main-wrap {
@@ -315,9 +480,9 @@
             bottom: 3px;
             left: 3px;
             border-radius: 9.5px;
-            background: #FFFFFF;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10), 0 1px 1px rgba(0, 0, 0, 0.04);
-            transition: transform 0.34s var(--spring), width 0.34s var(--spring);
+            background: var(--ios-thumb-bg);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.34s var(--spring), width 0.34s var(--spring), background-color 0.2s ease;
             z-index: 0;
         }
         .seg-btn {
@@ -366,13 +531,14 @@
             justify-content: space-between;
             gap: 8px;
         }
-        .section-label .req { color: var(--ios-red); }
+        .section-label .req { color: var(--ios-red-text); }
         .card {
             background: var(--ios-card);
             border-radius: var(--radius-card);
             padding: 14px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.03);
-            border: 0.5px solid rgba(60, 60, 67, 0.07);
+            box-shadow: var(--ios-card-shadow);
+            border: 0.5px solid var(--ios-card-border);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
         .card-flush { padding: 0; overflow: hidden; }
 
@@ -395,7 +561,7 @@
         }
         .field label.required::after {
             content: " *";
-            color: var(--ios-red);
+            color: var(--ios-red-text);
         }
 
         .ios-input, .ios-select, .ios-textarea {
@@ -403,34 +569,37 @@
             font-family: inherit;
             font-size: 0.94rem;
             color: var(--ios-text);
-            background: var(--ios-bg);
+            background: var(--ios-input-bg);
             border: 1.5px solid transparent;
             border-radius: var(--radius-control);
             padding: 11px 12px;
             outline: none;
-            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
             appearance: none;
             -webkit-appearance: none;
         }
+        .ios-input::placeholder, .ios-textarea::placeholder {
+            color: var(--ios-text-secondary);
+        }
         .ios-select {
             padding-right: 32px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238E8E93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+            background-image: var(--ios-chevron);
             background-repeat: no-repeat;
             background-position: right 11px center;
         }
         .ios-textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
         .ios-input:focus, .ios-select:focus, .ios-textarea:focus {
-            background: #FFFFFF;
+            background-color: var(--ios-input-focus-bg);
             border-color: var(--ios-blue);
-            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.12);
+            box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.14);
         }
 
         /* INFO MAPEL */
         .info-mapel-card {
             border-radius: 14px;
             padding: 12px 14px;
-            background: rgba(0, 122, 255, 0.07);
-            border: 0.5px solid rgba(0, 122, 255, 0.18);
+            background: var(--ios-mapel-bg);
+            border: 0.5px solid var(--ios-mapel-border);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -438,16 +607,16 @@
             color: var(--ios-text);
         }
         .info-mapel-card.empty {
-            background: var(--ios-bg);
-            border: 1px dashed rgba(60, 60, 67, 0.22);
+            background: var(--ios-input-bg);
+            border: 1px dashed var(--ios-mapel-empty-border);
             color: var(--ios-text-secondary);
             justify-content: center;
             text-align: center;
         }
         .info-mapel-card.warn {
-            background: rgba(255, 149, 0, 0.10);
-            border-color: rgba(255, 149, 0, 0.28);
-            color: #9A5B00;
+            background: var(--ios-orange-soft);
+            border-color: var(--ios-orange-border);
+            color: var(--ios-orange-text);
         }
         .mapel-icon {
             width: 36px;
@@ -490,9 +659,9 @@
             border-radius: 999px;
             font-size: 0.81rem;
             font-weight: 500;
-            background: var(--ios-bg);
+            background: var(--ios-input-bg);
             color: var(--ios-text);
-            border: 1px solid rgba(60, 60, 67, 0.10);
+            border: 1px solid var(--ios-pill-border);
             cursor: pointer;
             transition: all 0.2s var(--spring);
             user-select: none;
@@ -501,7 +670,7 @@
             background: var(--ios-blue);
             color: #FFFFFF;
             border-color: var(--ios-blue);
-            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.26);
+            box-shadow: 0 3px 10px rgba(0, 122, 255, 0.28);
             font-weight: 600;
         }
         .pill-check input:checked + span::before {
@@ -513,15 +682,15 @@
 
         /* PHOTO UPLOAD */
         .upload-zone {
-            border: 1.5px dashed rgba(0, 122, 255, 0.35);
+            border: 1.5px dashed var(--ios-upload-border);
             border-radius: 14px;
-            background: rgba(0, 122, 255, 0.04);
+            background: var(--ios-upload-bg);
             padding: 16px 14px;
             text-align: center;
             cursor: pointer;
-            transition: background 0.2s, transform 0.15s var(--spring);
+            transition: background-color 0.2s, transform 0.15s var(--spring);
         }
-        .upload-zone:active { transform: scale(0.985); background: rgba(0, 122, 255, 0.09); }
+        .upload-zone:active { transform: scale(0.985); background: var(--ios-upload-active); }
         .upload-zone .u-icon { font-size: 1.7rem; display: block; margin-bottom: 4px; }
         .upload-zone .u-title { font-size: 0.88rem; font-weight: 600; color: var(--ios-blue); }
         .upload-zone .u-sub { font-size: 0.74rem; color: var(--ios-text-secondary); margin-top: 2px; }
@@ -533,7 +702,7 @@
             border-radius: 14px;
             overflow: hidden;
             border: 0.5px solid var(--ios-sep);
-            background: #F9F9FB;
+            background: var(--ios-preview-bg);
         }
         .preview-wrap.show { display: block; animation: panelIn 0.25s var(--spring); }
         .preview-wrap img {
@@ -561,8 +730,8 @@
             cursor: pointer;
             font-family: inherit;
         }
-        .mini-link-btn.replace { background: rgba(0,122,255,0.12); color: var(--ios-blue); }
-        .mini-link-btn.remove { background: rgba(255,59,48,0.12); color: var(--ios-red); }
+        .mini-link-btn.replace { background: var(--ios-blue-soft); color: var(--ios-blue-dark); }
+        .mini-link-btn.remove { background: var(--ios-red-soft); color: var(--ios-red-text); }
 
         .foto-status {
             display: none;
@@ -571,11 +740,11 @@
             margin-top: 8px;
             padding: 7px 10px;
             border-radius: 10px;
-            background: rgba(255, 149, 0, 0.12);
-            color: #9A5B00;
+            background: var(--ios-orange-soft);
+            color: var(--ios-orange-text);
         }
-        .foto-status.ok { background: rgba(52, 199, 89, 0.12); color: var(--ios-green-dark); }
-        .foto-status.err { background: rgba(255, 59, 48, 0.12); color: var(--ios-red); }
+        .foto-status.ok { background: var(--ios-green-soft); color: var(--ios-green-text); }
+        .foto-status.err { background: var(--ios-red-soft); color: var(--ios-red-text); }
 
         .ios-switch-row {
             display: flex;
@@ -599,7 +768,7 @@
         .ios-slider {
             position: absolute;
             inset: 0;
-            background: rgba(120, 120, 128, 0.24);
+            background: var(--ios-switch-off);
             border-radius: 999px;
             cursor: pointer;
             transition: background 0.25s var(--spring);
@@ -613,7 +782,7 @@
             top: 2px;
             border-radius: 50%;
             background: #FFFFFF;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16), 0 1px 1px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.20), 0 1px 1px rgba(0, 0, 0, 0.08);
             transition: transform 0.28s var(--spring);
         }
         .ios-switch input:checked + .ios-slider { background: var(--ios-green); }
@@ -628,7 +797,7 @@
             gap: 8px;
             padding: 11px 14px;
             border-bottom: 0.5px solid var(--ios-sep);
-            background: #FAFAFC;
+            background: var(--ios-surface-sub);
         }
         .summary-chips { display: flex; flex-wrap: wrap; gap: 5px; }
         .sum-chip {
@@ -639,18 +808,16 @@
             background: var(--ios-fill);
             color: var(--ios-text-secondary);
         }
-        .sum-chip.h { background: rgba(52, 199, 89, 0.14); color: #1E7E34; }
-        .sum-chip.i { background: rgba(0, 122, 255, 0.13); color: var(--ios-blue-dark); }
-        .sum-chip.s { background: rgba(255, 149, 0, 0.15); color: #9A5B00; }
-        .sum-chip.b { background: rgba(255, 59, 48, 0.14); color: #C41E15; }
-        .sum-chip.k { background: rgba(175, 82, 222, 0.14); color: #7C2AA8; }
-        .sum-chip.p { background: rgba(142, 142, 147, 0.18); color: #3A3A3C; }
+        .sum-chip.h { background: var(--ios-green-soft); color: var(--ios-green-text); }
+        .sum-chip.i { background: var(--ios-blue-soft); color: var(--ios-blue-dark); }
+        .sum-chip.s { background: var(--ios-orange-soft); color: var(--ios-orange-text); }
+        .sum-chip.tk { background: var(--ios-red-soft); color: var(--ios-red-text); }
 
         .btn-hadir-all {
             border: none;
             border-radius: 999px;
-            background: rgba(52, 199, 89, 0.14);
-            color: #1E7E34;
+            background: var(--ios-green-soft);
+            color: var(--ios-green-text);
             padding: 6px 12px;
             font-size: 0.74rem;
             font-weight: 700;
@@ -663,7 +830,7 @@
             position: relative;
             padding: 10px 12px;
             border-bottom: 0.5px solid var(--ios-sep);
-            background: #FFFFFF;
+            background: var(--ios-card);
         }
         .search-icon {
             position: absolute;
@@ -685,6 +852,7 @@
             color: var(--ios-text);
             outline: none;
         }
+        .ios-search::placeholder { color: var(--ios-text-secondary); }
         .search-clear {
             position: absolute;
             right: 20px;
@@ -736,7 +904,7 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(0, 122, 255, 0.10);
+            background: var(--ios-avatar-l-bg);
             color: var(--ios-blue);
             font-size: 0.74rem;
             font-weight: 700;
@@ -744,7 +912,7 @@
             place-items: center;
             flex-shrink: 0;
         }
-        .siswa-avatar.p { background: rgba(255, 45, 85, 0.10); color: #D70040; }
+        .siswa-avatar.p { background: var(--ios-avatar-p-bg); color: var(--ios-pink-text); }
         .siswa-meta { min-width: 0; }
         .nama-siswa {
             display: block;
@@ -759,27 +927,26 @@
 
         .status-select {
             border-radius: 999px;
-            padding: 7px 26px 7px 12px;
-            font-size: 0.8rem;
+            padding: 7px 24px 7px 11px;
+            font-size: 0.77rem;
             font-weight: 700;
             border: 1px solid transparent;
             outline: none;
             cursor: pointer;
             font-family: inherit;
             flex-shrink: 0;
+            max-width: 164px;
             appearance: none;
             -webkit-appearance: none;
             background-repeat: no-repeat;
             background-position: right 9px center;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23636366' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+            background-image: var(--ios-chevron-sm);
             transition: background-color 0.2s, color 0.2s, border-color 0.2s;
         }
-        .status-select[data-status="Hadir"] { background-color: rgba(52, 199, 89, 0.14); color: #1E7E34; border-color: rgba(52, 199, 89, 0.28); }
-        .status-select[data-status="Izin"] { background-color: rgba(0, 122, 255, 0.13); color: var(--ios-blue-dark); border-color: rgba(0, 122, 255, 0.28); }
-        .status-select[data-status="Sakit"] { background-color: rgba(255, 149, 0, 0.15); color: #9A5B00; border-color: rgba(255, 149, 0, 0.30); }
-        .status-select[data-status="Bolos"] { background-color: rgba(255, 59, 48, 0.14); color: #C41E15; border-color: rgba(255, 59, 48, 0.30); }
-        .status-select[data-status="Keluar"] { background-color: rgba(175, 82, 222, 0.14); color: #7C2AA8; border-color: rgba(175, 82, 222, 0.28); }
-        .status-select[data-status="Pulang"] { background-color: rgba(142, 142, 147, 0.18); color: #3A3A3C; border-color: rgba(142, 142, 147, 0.32); }
+        .status-select[data-status="Hadir"] { background-color: var(--ios-green-soft); color: var(--ios-green-text); border-color: var(--ios-green-border); }
+        .status-select[data-status="Izin"] { background-color: var(--ios-blue-soft); color: var(--ios-blue-dark); border-color: var(--ios-blue-border); }
+        .status-select[data-status="Sakit"] { background-color: var(--ios-orange-soft); color: var(--ios-orange-text); border-color: var(--ios-orange-border); }
+        .status-select[data-status="Tanpa Keterangan"] { background-color: var(--ios-red-soft); color: var(--ios-red-text); border-color: var(--ios-red-border); }
 
         /* BUTTONS */
         .ios-btn {
@@ -798,26 +965,27 @@
             justify-content: center;
             gap: 8px;
             margin-top: 12px;
-            box-shadow: 0 4px 14px rgba(0, 122, 255, 0.22);
-            transition: transform 0.16s var(--spring), opacity 0.2s, background 0.2s;
+            box-shadow: 0 4px 14px rgba(0, 122, 255, 0.24);
+            transition: transform 0.16s var(--spring), opacity 0.2s, background-color 0.2s;
         }
         .ios-btn:active { transform: scale(0.975); opacity: 0.92; }
         .ios-btn:disabled {
-            background: #C7C7CC;
+            background: var(--ios-disabled-bg);
+            color: var(--ios-disabled-text);
             box-shadow: none;
             cursor: not-allowed;
             transform: none;
         }
-        .ios-btn.green { background: var(--ios-green); box-shadow: 0 4px 14px rgba(52, 199, 89, 0.26); }
+        .ios-btn.green { background: var(--ios-green); box-shadow: 0 4px 14px rgba(48, 209, 88, 0.26); }
         .ios-btn.purple { background: var(--ios-indigo); box-shadow: 0 4px 14px rgba(88, 86, 214, 0.24); }
-        .ios-btn.gray { background: var(--ios-fill-strong, rgba(118,118,128,0.16)); color: var(--ios-text); box-shadow: none; }
+        .ios-btn.gray { background: var(--ios-fill-strong); color: var(--ios-text); box-shadow: none; }
         .ios-btn.red { background: var(--ios-red); box-shadow: 0 4px 14px rgba(255, 59, 48, 0.24); }
 
         /* QUEUE PANEL */
         .queue-panel {
             margin-top: 12px;
-            background: rgba(88, 86, 214, 0.08);
-            border: 0.5px solid rgba(88, 86, 214, 0.22);
+            background: var(--ios-queue-bg);
+            border: 0.5px solid var(--ios-queue-border);
             border-radius: var(--radius-card);
             padding: 12px;
         }
@@ -832,13 +1000,16 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: #FFFFFF;
+            background: var(--ios-queue-item-bg);
             padding: 10px 12px;
             border-radius: 12px;
             margin-top: 6px;
             font-size: 0.82rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            color: var(--ios-text);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
+        .queue-status-ok { color: var(--ios-green-text); }
+        .queue-status-bad { color: var(--ios-red-text); }
         .queue-btns { display: flex; gap: 6px; flex-shrink: 0; }
         .q-btn {
             border: none;
@@ -849,14 +1020,14 @@
             cursor: pointer;
             font-family: inherit;
         }
-        .q-btn.edit { background: rgba(255, 149, 0, 0.15); color: #9A5B00; }
-        .q-btn.del { background: rgba(255, 59, 48, 0.13); color: var(--ios-red); }
+        .q-btn.edit { background: var(--ios-orange-soft); color: var(--ios-orange-text); }
+        .q-btn.del { background: var(--ios-red-soft); color: var(--ios-red-text); }
         .queue-warn {
             margin-top: 8px;
             padding: 8px 11px;
             border-radius: 10px;
-            background: rgba(255, 149, 0, 0.14);
-            color: #8A4F00;
+            background: var(--ios-orange-soft);
+            color: var(--ios-orange-warn);
             font-size: 0.76rem;
             font-weight: 600;
         }
@@ -867,7 +1038,7 @@
             position: fixed;
             inset: 0;
             z-index: 1000;
-            background: rgba(0, 0, 0, 0.36);
+            background: var(--ios-overlay-bg);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             align-items: flex-end;
@@ -890,16 +1061,19 @@
             max-height: 90dvh;
             overflow-y: auto;
             background: var(--ios-bg);
+            color: var(--ios-text);
             border-radius: 26px 26px 0 0;
             padding: 10px 16px calc(22px + var(--safe-bottom));
-            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.24);
+            border-top: 0.5px solid var(--ios-card-border);
             animation: sheetSlideUp 0.34s var(--spring);
         }
         .sheet-overlay.center-dialog .sheet-body {
             max-width: 410px;
             border-radius: 24px;
             padding: 22px 20px 18px;
-            background: rgba(255, 255, 255, 0.96);
+            background: var(--ios-dialog-bg);
+            border: 0.5px solid var(--ios-card-border);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             animation: dialogPop 0.26s var(--spring);
@@ -911,7 +1085,7 @@
             width: 38px;
             height: 5px;
             border-radius: 999px;
-            background: rgba(60, 60, 67, 0.26);
+            background: var(--ios-grabber);
             margin: 0 auto 12px;
         }
         .sheet-head {
@@ -941,15 +1115,15 @@
         }
 
         .rekap-card {
-            background: #FFFFFF;
+            background: var(--ios-card);
             border-radius: 14px;
             padding: 13px 14px;
             margin-bottom: 10px;
-            border: 0.5px solid rgba(60,60,67,0.08);
+            border: 0.5px solid var(--ios-card-border);
             cursor: pointer;
-            transition: transform 0.14s var(--spring), background 0.15s;
+            transition: transform 0.14s var(--spring), background-color 0.15s;
         }
-        .rekap-card:active { transform: scale(0.98); background: #F7F7FA; }
+        .rekap-card:active { transform: scale(0.98); background: var(--ios-rekap-active); }
         .rekap-card .rk-title { font-size: 0.9rem; font-weight: 600; color: var(--ios-text); }
         .rekap-card .rk-desc { font-size: 0.76rem; color: var(--ios-text-secondary); margin-top: 3px; line-height: 1.38; }
 
@@ -973,9 +1147,9 @@
             font-family: inherit;
         }
         .modal-seg button.active {
-            background: #FFFFFF;
+            background: var(--ios-thumb-bg);
             color: var(--ios-text);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
 
         .dialog-icon { font-size: 2.3rem; text-align: center; margin-bottom: 6px; }
@@ -991,7 +1165,7 @@
             margin: 12px 0;
             padding: 12px;
             border-radius: 12px;
-            background: var(--ios-bg);
+            background: var(--ios-input-bg);
             font-size: 0.82rem;
             color: var(--ios-text);
             text-align: left;
@@ -1025,14 +1199,15 @@
             gap: 10px;
             padding: 12px 15px;
             border-radius: 16px;
-            background: rgba(28, 28, 30, 0.90);
+            background: var(--ios-toast-bg);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
+            border: 0.5px solid rgba(255, 255, 255, 0.10);
             color: #FFFFFF;
             font-size: 0.84rem;
             font-weight: 500;
             line-height: 1.35;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
             animation: toastIn 0.28s var(--spring);
         }
         .toast.out { animation: toastOut 0.22s ease forwards; }
@@ -1051,6 +1226,14 @@
             line-height: 1.5;
         }
 
+        @media (max-width: 420px) {
+            .status-select {
+                font-size: 0.73rem;
+                padding: 7px 22px 7px 9px;
+                max-width: 152px;
+            }
+        }
+
         @media (min-width: 640px) {
             .nav-row-flex {
                 display: flex;
@@ -1067,6 +1250,7 @@
                 border-radius: 24px;
                 padding: 18px 20px 22px;
                 max-width: 490px;
+                border: 0.5px solid var(--ios-card-border);
             }
             .sheet-grabber { display: none; }
         }
@@ -1078,6 +1262,7 @@
 
     <!-- LOCK SCREEN -->
     <div class="lock-screen" id="lockScreen">
+        <button type="button" class="btn-icon-circle lock-theme-btn" id="btnThemeToggleLock" onclick="toggleThemeMode()" title="Aktifkan Dark Mode" aria-label="Ganti tema tampilan">🌙</button>
         <form class="lock-card" id="lockForm" onsubmit="submitKodeAkses(event)">
             <div class="lock-badge">📘</div>
             <h2 class="lock-title">Jurnal SRT 3 Sul-Sel</h2>
@@ -1107,7 +1292,10 @@
                                 </span>
                             </div>
                         </div>
-                        <button class="btn-lock-icon" onclick="kunciAplikasi()" title="Kunci Aplikasi">🔒</button>
+                        <div class="nav-icon-actions">
+                            <button type="button" class="btn-icon-circle" id="btnThemeToggle" onclick="toggleThemeMode()" title="Aktifkan Dark Mode" aria-label="Ganti tema tampilan">🌙</button>
+                            <button type="button" class="btn-icon-circle" onclick="kunciAplikasi()" title="Kunci Aplikasi" aria-label="Kunci aplikasi">🔒</button>
+                        </div>
                     </div>
                     <div class="nav-actions">
                         <button type="button" class="chip-btn chip-sync" id="btnSyncDb" onclick="muatDatabase(true)">
@@ -1495,8 +1683,10 @@
 
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbykyATd6xpFu55wbcWvvV3aM7JJT2sHhOmW9F-C03X2-OqUoxP0nfyqgJL0F01AIS_j/exec";
+        const STATUS_KEHADIRAN_LIST = ["Hadir", "Izin", "Sakit", "Tanpa Keterangan"];
         const STORAGE_KEYS = {
             AUTH: "srt3_auth_ok",
+            THEME: "srt3_theme_mode",
             DB: "srt3_db_cache_v2",
             DRAFT_KBM: "srt3_draft_kbm",
             DRAFT_KBM_META: "srt3_draft_kbm_meta",
@@ -1542,6 +1732,127 @@
             return String(str == null ? "" : str)
                 .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function normalizeStatusKehadiran(val) {
+            const raw = String(val == null ? "" : val).replace(/\s+/g, " ").trim().toLowerCase();
+            if (!raw || raw === "hadir" || raw === "h") return "Hadir";
+            if (raw === "izin" || raw === "i") return "Izin";
+            if (raw === "sakit" || raw === "s") return "Sakit";
+            if (
+                raw === "tanpa keterangan" ||
+                raw === "tk" ||
+                raw === "alpha" ||
+                raw === "alpa" ||
+                raw === "a" ||
+                raw === "bolos" ||
+                raw === "keluar" ||
+                raw === "keluar kelas" ||
+                raw === "pulang" ||
+                raw === "pulang duluan" ||
+                raw === "bolos/cabut"
+            ) {
+                return "Tanpa Keterangan";
+            }
+            return "Tanpa Keterangan";
+        }
+
+        function migrateLegacyLocalStatuses() {
+            let changedDraft = false;
+            if (draftKBM && typeof draftKBM === "object") {
+                Object.keys(draftKBM).forEach(kls => {
+                    const rowMap = draftKBM[kls];
+                    if (rowMap && typeof rowMap === "object") {
+                        Object.keys(rowMap).forEach(nm => {
+                            const canon = normalizeStatusKehadiran(rowMap[nm]);
+                            if (rowMap[nm] !== canon) {
+                                rowMap[nm] = canon;
+                                changedDraft = true;
+                            }
+                        });
+                    }
+                });
+                if (changedDraft) writeJSON(STORAGE_KEYS.DRAFT_KBM, draftKBM);
+            }
+
+            let changedApel = false;
+            if (Array.isArray(antreanApel)) {
+                antreanApel.forEach(item => {
+                    if (Array.isArray(item.kehadiran)) {
+                        item.kehadiran.forEach(m => {
+                            const canon = normalizeStatusKehadiran(m.status);
+                            if (m.status !== canon) {
+                                m.status = canon;
+                                changedApel = true;
+                            }
+                        });
+                    }
+                });
+                if (changedApel) writeJSON(STORAGE_KEYS.ANTREAN_APEL, antreanApel);
+            }
+
+            let changedKhusus = false;
+            if (Array.isArray(antreanKhusus)) {
+                antreanKhusus.forEach(item => {
+                    if (Array.isArray(item.kehadiran)) {
+                        item.kehadiran.forEach(m => {
+                            const canon = normalizeStatusKehadiran(m.status);
+                            if (m.status !== canon) {
+                                m.status = canon;
+                                changedKhusus = true;
+                            }
+                        });
+                    }
+                });
+                if (changedKhusus) writeJSON(STORAGE_KEYS.ANTREAN_KHUSUS, antreanKhusus);
+            }
+        }
+
+        /* THEME / DARK MODE */
+        function applyTheme(theme, persist = false) {
+            const resolved = theme === "dark" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", resolved);
+
+            const mc = document.getElementById("metaThemeColor");
+            if (mc) mc.setAttribute("content", resolved === "dark" ? "#000000" : "#F2F2F7");
+            const sb = document.getElementById("metaStatusBarStyle");
+            if (sb) sb.setAttribute("content", resolved === "dark" ? "black-translucent" : "default");
+
+            const icon = resolved === "dark" ? "☀️" : "🌙";
+            const title = resolved === "dark" ? "Aktifkan Light Mode" : "Aktifkan Dark Mode";
+            ["btnThemeToggle", "btnThemeToggleLock"].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    btn.textContent = icon;
+                    btn.title = title;
+                    btn.setAttribute("aria-label", title);
+                }
+            });
+
+            if (persist) {
+                try { localStorage.setItem(STORAGE_KEYS.THEME, resolved); } catch (e) {}
+            }
+        }
+
+        function toggleThemeMode() {
+            const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            const next = current === "dark" ? "light" : "dark";
+            applyTheme(next, true);
+            showToast(next === "dark" ? "Dark Mode aktif" : "Light Mode aktif", "info", 1600);
+        }
+
+        if (window.matchMedia) {
+            const mql = window.matchMedia("(prefers-color-scheme: dark)");
+            const onSysChange = (e) => {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+                    if (saved !== "dark" && saved !== "light") {
+                        applyTheme(e.matches ? "dark" : "light", false);
+                    }
+                } catch (err) {}
+            };
+            if (mql.addEventListener) mql.addEventListener("change", onSysChange);
+            else if (mql.addListener) mql.addListener(onSysChange);
         }
 
         /* TOAST */
@@ -1644,6 +1955,8 @@
         }
 
         window.addEventListener("load", () => {
+            applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+            migrateLegacyLocalStatuses();
             initStaticOptions();
             muatDraftUI();
             setupFileInput("fotoKelas", "kbm");
@@ -1792,7 +2105,7 @@
             const uniqGuru = [...new Set(dataGuru.map(g => (g["Nama Guru"] || "").trim()).filter(Boolean))].sort();
 
             if (uniqGuru.length === 0) {
-                wrap.innerHTML = `<span style="font-size:0.8rem; color:var(--ios-red);">Belum ada nama guru di tab GURU.</span>`;
+                wrap.innerHTML = `<span style="font-size:0.8rem; color:var(--ios-red-text);">Belum ada nama guru di tab GURU.</span>`;
                 return;
             }
             wrap.innerHTML = uniqGuru.map(nama => `
@@ -1902,7 +2215,7 @@
             reader.readAsDataURL(file);
         }
 
-        /* LIST SISWA & RINGKASAN */
+        /* LIST SISWA & RINGKASAN (4 STATUS) */
         function renderSiswaList(containerId, kelas, savedStates, onChangeFnName, emptyMsg) {
             const box = document.getElementById(containerId);
             if (!kelas) {
@@ -1914,9 +2227,8 @@
                 box.innerHTML = `<div class="siswa-empty">Tidak ada data murid untuk kelas ${escHtml(kelas)}.</div>`;
                 return;
             }
-            const statuses = ["Hadir", "Izin", "Sakit", "Bolos", "Keluar", "Pulang"];
             box.innerHTML = list.map(m => {
-                const st = savedStates[m.Nama] || "Hadir";
+                const st = normalizeStatusKehadiran(savedStates[m.Nama] || "Hadir");
                 const isP = String(m["L/P"]).toUpperCase() === "P";
                 return `
                     <div class="siswa-row" data-nama="${escHtml(m.Nama)}">
@@ -1928,7 +2240,7 @@
                             </div>
                         </div>
                         <select class="status-select" data-status="${escHtml(st)}" onchange="onUbahStatusSiswa(this, '${onChangeFnName}')">
-                            ${statuses.map(s => `<option value="${s}" ${st === s ? "selected" : ""}>${s}</option>`).join("")}
+                            ${STATUS_KEHADIRAN_LIST.map(s => `<option value="${s}" ${st === s ? "selected" : ""}>${s}</option>`).join("")}
                         </select>
                     </div>
                 `;
@@ -1936,7 +2248,9 @@
         }
 
         function onUbahStatusSiswa(sel, group) {
-            sel.dataset.status = sel.value;
+            const st = normalizeStatusKehadiran(sel.value);
+            sel.value = st;
+            sel.dataset.status = st;
             if (group === "kbm") simpanStateKBM();
             else if (group === "apel") simpanStateApel();
             else simpanStateKhusus();
@@ -1946,17 +2260,15 @@
             const rows = document.querySelectorAll(`#${containerId} .siswa-row`);
             const sumEl = document.getElementById(summaryId);
             if (rows.length === 0) { sumEl.innerHTML = ""; return; }
-            const c = { Hadir: 0, Izin: 0, Sakit: 0, Bolos: 0, Keluar: 0, Pulang: 0 };
+            const c = { Hadir: 0, Izin: 0, Sakit: 0, "Tanpa Keterangan": 0 };
             rows.forEach(r => {
-                const st = r.querySelector(".status-select").value;
+                const st = normalizeStatusKehadiran(r.querySelector(".status-select").value);
                 if (c[st] !== undefined) c[st]++;
             });
             let html = `<span class="sum-chip h">H ${c.Hadir}</span>`;
             if (c.Izin) html += `<span class="sum-chip i">I ${c.Izin}</span>`;
             if (c.Sakit) html += `<span class="sum-chip s">S ${c.Sakit}</span>`;
-            if (c.Bolos) html += `<span class="sum-chip b">B ${c.Bolos}</span>`;
-            if (c.Keluar) html += `<span class="sum-chip k">K ${c.Keluar}</span>`;
-            if (c.Pulang) html += `<span class="sum-chip p">P ${c.Pulang}</span>`;
+            if (c["Tanpa Keterangan"]) html += `<span class="sum-chip tk">TK ${c["Tanpa Keterangan"]}</span>`;
             sumEl.innerHTML = html;
         }
 
@@ -2053,7 +2365,7 @@
             if (!kelas) return;
             const states = {};
             document.querySelectorAll("#tabelSiswa .siswa-row").forEach(row => {
-                states[row.dataset.nama] = row.querySelector(".status-select").value;
+                states[row.dataset.nama] = normalizeStatusKehadiran(row.querySelector(".status-select").value);
             });
             draftKBM[kelas] = states;
             writeJSON(STORAGE_KEYS.DRAFT_KBM, draftKBM);
@@ -2087,13 +2399,13 @@
             const nonHadir = [];
             document.querySelectorAll("#tabelSiswa .siswa-row").forEach(row => {
                 const nama = row.dataset.nama;
-                const status = row.querySelector(".status-select").value;
+                const status = normalizeStatusKehadiran(row.querySelector(".status-select").value);
                 kehadiran.push({ nama, status });
                 if (status !== "Hadir") nonHadir.push(`• ${nama} (${status})`);
             });
 
             const summary = `<b>${escHtml(kelas)}</b> • ${escHtml(hari)}, JP ${jm}-${js}<br><b>${escHtml(mapel)}</b> (${escHtml(guru)})<br>` +
-                (nonHadir.length > 0 ? `<br><b>Non-Hadir (${nonHadir.length}):</b><br>${nonHadir.map(escHtml).join("<br>")}` : `<br><span style="color:#1E7E34;">✓ Semua murid Hadir</span>`);
+                (nonHadir.length > 0 ? `<br><b>Non-Hadir (${nonHadir.length}):</b><br>${nonHadir.map(escHtml).join("<br>")}` : `<br><span class="queue-status-ok">✓ Semua murid Hadir</span>`);
 
             bukaDialog({
                 icon: "📚",
@@ -2143,7 +2455,7 @@
             if (!kelas) return;
             const states = {};
             document.querySelectorAll("#tabelSiswaApel .siswa-row").forEach(row => {
-                states[row.dataset.nama] = row.querySelector(".status-select").value;
+                states[row.dataset.nama] = normalizeStatusKehadiran(row.querySelector(".status-select").value);
             });
             tempApel[kelas] = states;
             updateSummaryChips("tabelSiswaApel", "summaryApel");
@@ -2164,7 +2476,7 @@
 
             simpanStateApel();
             const states = tempApel[kelas] || {};
-            const kehadiran = dataMurid.filter(m => m.Kelas === kelas).map(m => ({ nama: m.Nama, status: states[m.Nama] || "Hadir" }));
+            const kehadiran = dataMurid.filter(m => m.Kelas === kelas).map(m => ({ nama: m.Nama, status: normalizeStatusKehadiran(states[m.Nama] || "Hadir") }));
             const item = { kelas, jenis_apel: jenis, guru_piket: guruArr.join(", "), laporan: document.getElementById("catatanApel").value.trim() || "-", kehadiran };
 
             const idx = antreanApel.findIndex(x => x.kelas === kelas && x.jenis_apel === jenis);
@@ -2183,10 +2495,10 @@
             if (antreanApel.length === 0) { panel.style.display = "none"; box.innerHTML = ""; return; }
             panel.style.display = "block";
             box.innerHTML = antreanApel.map((item, idx) => {
-                const non = item.kehadiran.filter(k => k.status !== "Hadir").length;
+                const non = item.kehadiran.filter(k => normalizeStatusKehadiran(k.status) !== "Hadir").length;
                 return `
                     <div class="queue-item">
-                        <div><b>${escHtml(item.kelas)}</b> • Apel ${escHtml(item.jenis_apel)}<br><span style="font-size:0.72rem; color:${non ? '#C41E15' : '#1E7E34'};">${non ? non + " Non-Hadir" : "Hadir Semua"}</span></div>
+                        <div><b>${escHtml(item.kelas)}</b> • Apel ${escHtml(item.jenis_apel)}<br><span style="font-size:0.72rem;" class="${non ? 'queue-status-bad' : 'queue-status-ok'}">${non ? non + " Non-Hadir" : "Hadir Semua"}</span></div>
                         <div class="queue-btns">
                             <button type="button" class="q-btn edit" onclick="editAntreanApel(${idx})">Edit</button>
                             <button type="button" class="q-btn del" onclick="hapusAntreanApel(${idx})">Hapus</button>
@@ -2205,7 +2517,7 @@
             simpanPilihanGuruPiket();
 
             const st = {};
-            item.kehadiran.forEach(k => { st[k.nama] = k.status; });
+            item.kehadiran.forEach(k => { st[k.nama] = normalizeStatusKehadiran(k.status); });
             tempApel[item.kelas] = st;
             tampilkanSiswaApel();
 
@@ -2301,7 +2613,7 @@
             if (!kelas) return;
             const states = {};
             document.querySelectorAll("#tabelSiswaKhusus .siswa-row").forEach(row => {
-                states[row.dataset.nama] = row.querySelector(".status-select").value;
+                states[row.dataset.nama] = normalizeStatusKehadiran(row.querySelector(".status-select").value);
             });
             tempKhusus[kelas] = states;
             updateSummaryChips("tabelSiswaKhusus", "summaryKhusus");
@@ -2327,7 +2639,7 @@
 
             simpanStateKhusus();
             const states = tempKhusus[kelas] || {};
-            const kehadiran = dataMurid.filter(m => m.Kelas === kelas).map(m => ({ nama: m.Nama, status: states[m.Nama] || "Hadir" }));
+            const kehadiran = dataMurid.filter(m => m.Kelas === kelas).map(m => ({ nama: m.Nama, status: normalizeStatusKehadiran(states[m.Nama] || "Hadir") }));
             const item = { kelas, kehadiran };
             const idx = antreanKhusus.findIndex(x => x.kelas === kelas);
             if (idx > -1) antreanKhusus[idx] = item;
@@ -2356,10 +2668,10 @@
             }
             panel.style.display = "block";
             box.innerHTML = antreanKhusus.map((item, idx) => {
-                const non = item.kehadiran.filter(k => k.status !== "Hadir").length;
+                const non = item.kehadiran.filter(k => normalizeStatusKehadiran(k.status) !== "Hadir").length;
                 return `
                     <div class="queue-item">
-                        <div><b>${escHtml(item.kelas)}</b> <span style="font-size:0.72rem; color:${non ? '#C41E15' : '#1E7E34'};">(${non ? non + " Non-Hadir" : "Hadir Semua"})</span></div>
+                        <div><b>${escHtml(item.kelas)}</b> <span style="font-size:0.72rem;" class="${non ? 'queue-status-bad' : 'queue-status-ok'}">(${non ? non + " Non-Hadir" : "Hadir Semua"})</span></div>
                         <div class="queue-btns">
                             <button type="button" class="q-btn edit" onclick="editAntreanKhusus(${idx})">Edit</button>
                             <button type="button" class="q-btn del" onclick="hapusAntreanKhusus(${idx})">Hapus</button>
@@ -2381,7 +2693,7 @@
             const item = antreanKhusus[idx];
             document.getElementById("pilihKelasKhusus").value = item.kelas;
             const st = {};
-            item.kehadiran.forEach(k => { st[k.nama] = k.status; });
+            item.kehadiran.forEach(k => { st[k.nama] = normalizeStatusKehadiran(k.status); });
             tempKhusus[item.kelas] = st;
             tampilkanSiswaKhusus();
             antreanKhusus.splice(idx, 1);

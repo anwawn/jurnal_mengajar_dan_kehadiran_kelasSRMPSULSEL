@@ -1921,9 +1921,28 @@
         }
 
         async function onToggleModeLibur(checked) {
+            const toggle = document.getElementById("toggleModeLibur");
+            // Kembalikan visual switch sampai pengguna menekan konfirmasi
+            toggle.checked = modeLiburState.aktif;
             if (modeLiburSaving) return;
-            const ket = checked ? document.getElementById("inputKetLibur").value.trim() : "";
-            await kirimModeLibur(checked, ket, false);
+
+            if (checked) {
+                bukaConfirm(
+                    "Aktifkan Mode Libur?",
+                    "Pengingat pengisian jurnal otomatis di Telegram akan dihentikan sementara, dan pemberitahuan akan dikirim ke grup Telegram.",
+                    "Aktifkan",
+                    false,
+                    () => kirimModeLibur(true, document.getElementById("inputKetLibur").value.trim(), false)
+                );
+            } else {
+                bukaConfirm(
+                    "Nonaktifkan Mode Libur?",
+                    "Pengingat pengisian jurnal otomatis di Telegram akan kembali aktif sesuai jadwal, dan pemberitahuan akan dikirim ke grup Telegram.",
+                    "Nonaktifkan",
+                    false,
+                    () => kirimModeLibur(false, "", false)
+                );
+            }
         }
 
         async function simpanKeteranganLibur() {
@@ -1959,14 +1978,17 @@
                     throw new Error(res.message || "Gagal menyimpan Mode Libur.");
                 }
                 const nextState = res.modeLibur || { aktif: Boolean(aktif), keterangan: aktif ? keterangan : "", updatedAt: "" };
+                const notifGagal = res.notifTerkirim === false || nextState.notifTerkirim === false;
                 modeLiburSupported = true;
                 renderModeLiburUI(nextState);
                 syncModeLiburCache(nextState);
                 showToast(
-                    isNoteUpdate
-                        ? "Keterangan Mode Libur tersimpan."
-                        : (res.message || (nextState.aktif ? "Mode Libur diaktifkan." : "Mode Libur dinonaktifkan.")),
-                    nextState.aktif ? "warning" : "success"
+                    notifGagal
+                        ? "Mode Libur tersimpan, tetapi notifikasi Telegram gagal terkirim."
+                        : (isNoteUpdate
+                            ? "Keterangan Mode Libur tersimpan."
+                            : (res.message || (nextState.aktif ? "Mode Libur diaktifkan." : "Mode Libur dinonaktifkan."))),
+                    (notifGagal || nextState.aktif) ? "warning" : "success"
                 );
             } catch (err) {
                 toggle.checked = modeLiburState.aktif;

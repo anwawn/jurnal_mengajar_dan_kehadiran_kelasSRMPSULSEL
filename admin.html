@@ -2,534 +2,2345 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBarStyle">
+    <meta name="apple-mobile-web-app-title" content="Admin SRT 3">
+    <meta name="theme-color" content="#F2F2F7" id="metaThemeColor">
+    <meta name="mobile-web-app-capable" content="yes">
+
     <title>Admin Panel - Jurnal Harian Digital SRT 3</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("srt3_theme_mode");
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                var theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+                document.documentElement.setAttribute("data-theme", theme);
+                var mc = document.getElementById("metaThemeColor");
+                if (mc) mc.setAttribute("content", theme === "dark" ? "#000000" : "#F2F2F7");
+                var sb = document.getElementById("metaStatusBarStyle");
+                if (sb) sb.setAttribute("content", theme === "dark" ? "black-translucent" : "default");
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
+        /* =========================================================
+           iOS FLUID UI TOKENS (SELARAS 100% DENGAN index.html)
+        ========================================================= */
         :root {
-            --primary: #4f46e5; --primary-hover: #4338ca;
-            --bg-color: #f1f5f9; --card-bg: #ffffff;
-            --text-main: #1e293b; --text-muted: #64748b;
-            --border-color: #e2e8f0; --radius: 14px;
+            color-scheme: light;
+            --ios-bg: #F2F2F7;
+            --ios-card: #FFFFFF;
+            --ios-surface-sub: #FAFAFC;
+            --ios-input-bg: #F2F2F7;
+            --ios-input-focus-bg: #FFFFFF;
+            --ios-glass: rgba(242, 242, 247, 0.82);
+            --ios-glass-card: rgba(255, 255, 255, 0.88);
+            --ios-lock-border: rgba(255, 255, 255, 0.85);
+            --ios-lock-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+            --ios-lock-grad-1: rgba(0, 122, 255, 0.18);
+            --ios-lock-grad-2: rgba(88, 86, 214, 0.16);
+            --ios-pass-bg: rgba(255, 255, 255, 0.92);
+            --ios-card-border: rgba(60, 60, 67, 0.07);
+            --ios-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.03);
+            --ios-chip-bg: rgba(255, 255, 255, 0.88);
+            --ios-pill-bg: rgba(255, 255, 255, 0.78);
+            --ios-thumb-bg: #FFFFFF;
+            --ios-dialog-bg: rgba(255, 255, 255, 0.96);
+            --ios-toast-bg: rgba(28, 28, 30, 0.90);
+            --ios-overlay-bg: rgba(0, 0, 0, 0.36);
+            --ios-blue: #007AFF;
+            --ios-blue-dark: #0062CC;
+            --ios-blue-soft: rgba(0, 122, 255, 0.13);
+            --ios-blue-border: rgba(0, 122, 255, 0.28);
+            --ios-indigo: #5856D6;
+            --ios-indigo-soft: rgba(88, 86, 214, 0.11);
+            --ios-indigo-border: rgba(88, 86, 214, 0.22);
+            --ios-teal: #0EA5E9;
+            --ios-green: #34C759;
+            --ios-green-text: #1E7E34;
+            --ios-green-soft: rgba(52, 199, 89, 0.14);
+            --ios-green-border: rgba(52, 199, 89, 0.28);
+            --ios-orange: #FF9500;
+            --ios-orange-text: #9A5B00;
+            --ios-orange-soft: rgba(255, 149, 0, 0.14);
+            --ios-orange-border: rgba(255, 149, 0, 0.28);
+            --ios-red: #FF3B30;
+            --ios-red-text: #C41E15;
+            --ios-red-soft: rgba(255, 59, 48, 0.14);
+            --ios-red-border: rgba(255, 59, 48, 0.30);
+            --ios-pink-text: #D70040;
+            --ios-pink-soft: rgba(255, 45, 85, 0.11);
+            --ios-gray: #8E8E93;
+            --ios-fill: rgba(118, 118, 128, 0.12);
+            --ios-fill-strong: rgba(118, 118, 128, 0.16);
+            --ios-sep: rgba(60, 60, 67, 0.14);
+            --ios-input-border: rgba(60, 60, 67, 0.12);
+            --ios-text: #1C1C1E;
+            --ios-text-secondary: rgba(60, 60, 67, 0.65);
+            --ios-row-hover: rgba(0, 122, 255, 0.04);
+            --radius-card: 18px;
+            --radius-control: 12px;
+            --spring: cubic-bezier(0.32, 0.72, 0, 1);
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
         }
-        * { box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); margin: 0; padding: 12px; }
-        .container { max-width: 950px; margin: auto; background: var(--card-bg); padding: 20px; border-radius: var(--radius); box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
-        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--border-color); padding-bottom: 12px; }
-        h1 { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin: 0; }
-        .btn-back { background-color: #64748b; color: white; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; transition: transform 0.1s; }
-        .btn-back:active { transform: scale(0.95); }
-        
-        .search-box {
-            width: 100%; padding: 12px 16px; font-size: 0.95rem; font-family: 'Inter', sans-serif;
-            border: 2px solid var(--primary); border-radius: 8px; margin-bottom: 20px;
-            background: #f8fafc; transition: all 0.3s;
+
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --ios-bg: #000000;
+            --ios-card: #1C1C1E;
+            --ios-surface-sub: #242426;
+            --ios-input-bg: #2C2C2E;
+            --ios-input-focus-bg: #323236;
+            --ios-glass: rgba(22, 22, 24, 0.80);
+            --ios-glass-card: rgba(28, 28, 30, 0.86);
+            --ios-lock-border: rgba(255, 255, 255, 0.12);
+            --ios-lock-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+            --ios-lock-grad-1: rgba(10, 132, 255, 0.24);
+            --ios-lock-grad-2: rgba(94, 92, 230, 0.22);
+            --ios-pass-bg: rgba(44, 44, 46, 0.92);
+            --ios-card-border: rgba(255, 255, 255, 0.08);
+            --ios-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
+            --ios-chip-bg: rgba(44, 44, 46, 0.90);
+            --ios-pill-bg: rgba(44, 44, 46, 0.88);
+            --ios-thumb-bg: #3A3A3C;
+            --ios-dialog-bg: rgba(28, 28, 30, 0.96);
+            --ios-toast-bg: rgba(44, 44, 46, 0.94);
+            --ios-overlay-bg: rgba(0, 0, 0, 0.62);
+            --ios-blue: #0A84FF;
+            --ios-blue-dark: #64D2FF;
+            --ios-blue-soft: rgba(10, 132, 255, 0.22);
+            --ios-blue-border: rgba(100, 210, 255, 0.38);
+            --ios-indigo: #7D7AFF;
+            --ios-indigo-soft: rgba(125, 122, 255, 0.20);
+            --ios-indigo-border: rgba(125, 122, 255, 0.36);
+            --ios-teal: #38BDF8;
+            --ios-green: #30D158;
+            --ios-green-text: #4AE06E;
+            --ios-green-soft: rgba(48, 209, 88, 0.20);
+            --ios-green-border: rgba(48, 209, 88, 0.38);
+            --ios-orange: #FF9F0A;
+            --ios-orange-text: #FFB340;
+            --ios-orange-soft: rgba(255, 159, 10, 0.20);
+            --ios-orange-border: rgba(255, 179, 64, 0.38);
+            --ios-red: #FF453A;
+            --ios-red-text: #FF6961;
+            --ios-red-soft: rgba(255, 69, 58, 0.22);
+            --ios-red-border: rgba(255, 105, 97, 0.40);
+            --ios-pink-text: #FF6482;
+            --ios-pink-soft: rgba(255, 55, 95, 0.22);
+            --ios-gray: #98989D;
+            --ios-fill: rgba(118, 118, 128, 0.24);
+            --ios-fill-strong: rgba(118, 118, 128, 0.34);
+            --ios-sep: rgba(84, 84, 88, 0.55);
+            --ios-input-border: rgba(255, 255, 255, 0.12);
+            --ios-text: #F2F2F7;
+            --ios-text-secondary: rgba(235, 235, 245, 0.62);
+            --ios-row-hover: rgba(10, 132, 255, 0.10);
         }
-        .search-box:focus { background: #fff; outline: none; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
 
-        .tab-container { display: flex; gap: 8px; margin-bottom: 20px; background: #f1f5f9; padding: 5px; border-radius: var(--radius); flex-wrap: wrap; }
-        .tab-btn { flex: 1; padding: 10px; cursor: pointer; border: none; background: transparent; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); border-radius: 8px; text-align: center; transition: all 0.2s; min-width: 110px; }
-        .tab-btn.active { background: var(--card-bg); color: var(--primary); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
-        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
-        .active-tab { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .card-panel { background: #f8fafc; border: 1px solid var(--border-color); padding: 15px; border-radius: 10px; margin-bottom: 20px; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-        .form-group { display: flex; flex-direction: column; gap: 5px; }
-        label { font-weight: 600; font-size: 0.8rem; color: #334155; }
-        select, input[type="text"] { padding: 9px 10px; font-size: 0.85rem; border: 1px solid var(--border-color); border-radius: 8px; background: #fff; width: 100%; font-family: 'Inter', sans-serif; }
-        select:focus, input[type="text"]:focus { outline: none; border-color: var(--primary); }
-        
-        .btn-action { background-color: var(--primary); color: white; border: none; padding: 10px 16px; font-size: 0.85rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.1s; }
-        .btn-action:hover { background-color: var(--primary-hover); }
-        .btn-action:active { transform: scale(0.97); }
-        
-        .btn-download { background-color: #10b981; color: white; border: none; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; border-radius: 6px; cursor: pointer; float: right; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2); transition: transform 0.1s; }
-        .btn-download:hover { background-color: #059669; }
-        .btn-download:active { transform: scale(0.95); }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        .btn-cloud { background-color: #0ea5e9; color: white; border: none; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; border-radius: 6px; cursor: pointer; float: right; margin-bottom: 10px; margin-right: 8px; box-shadow: 0 2px 4px rgba(14, 165, 233, 0.2); transition: transform 0.1s; }
-        .btn-cloud:hover { background-color: #0284c7; }
-        .btn-cloud:active { transform: scale(0.95); }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--ios-bg);
+            color: var(--ios-text);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.22s ease;
+        }
 
-        .btn-edit { background-color: #f59e0b; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 600; margin-right: 4px; transition: transform 0.1s; }
-        .btn-edit:active { transform: scale(0.90); }
-        
-        .btn-delete { background-color: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-weight: 600; transition: transform 0.1s; }
-        .btn-delete:active { transform: scale(0.90); }
-        
-        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
-        th, td { border: 1px solid var(--border-color); padding: 8px 10px; text-align: left; }
-        th { background-color: #e2e8f0; font-weight: 600; }
-        .footer-credit { text-align: center; margin-top: 25px; font-size: 0.7rem; color: #94a3b8; font-style: italic; }
-        .flex-between { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        select option { background-color: var(--ios-card); color: var(--ios-text); }
 
-        /* MODAL */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6); display: none; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(3px); }
-        .modal-box { background: #ffffff; padding: 25px; border-radius: 12px; width: 90%; max-width: 480px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
-        .change-list { max-height: 220px; overflow-y: auto; background: #f8fafc; padding: 12px 20px; border-radius: 8px; border: 1px solid var(--border-color); margin: 15px 0; font-size: 0.85rem; line-height: 1.6; }
-        .change-list ul { margin: 0; padding-left: 20px; }
+        /* LOCK SCREEN */
+        .lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 18% 20%, var(--ios-lock-grad-1), transparent 45%),
+                radial-gradient(circle at 82% 80%, var(--ios-lock-grad-2), transparent 48%),
+                var(--ios-bg);
+            transition: opacity 0.32s var(--spring), transform 0.32s var(--spring);
+        }
+        .lock-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.03); }
+        .lock-theme-btn {
+            position: absolute;
+            top: calc(16px + var(--safe-top));
+            right: calc(16px + var(--safe-right));
+            z-index: 2001;
+        }
+        .lock-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--ios-glass-card);
+            backdrop-filter: saturate(180%) blur(28px);
+            -webkit-backdrop-filter: saturate(180%) blur(28px);
+            border: 1px solid var(--ios-lock-border);
+            border-radius: 28px;
+            padding: 32px 24px 26px;
+            box-shadow: var(--ios-lock-shadow);
+            text-align: center;
+        }
+        .lock-card.shake { animation: iosShake 0.42s cubic-bezier(.36, .07, .19, .97) both; }
+        @keyframes iosShake {
+            10%, 90% { transform: translateX(-3px); }
+            20%, 80% { transform: translateX(5px); }
+            30%, 50%, 70% { transform: translateX(-7px); }
+            40%, 60% { transform: translateX(7px); }
+        }
+        .lock-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            margin: 0 auto 14px;
+            background: linear-gradient(145deg, var(--ios-blue), var(--ios-indigo));
+            color: #FFFFFF;
+            display: grid;
+            place-items: center;
+            font-size: 1.55rem;
+            box-shadow: 0 10px 24px rgba(0, 122, 255, 0.28);
+        }
+        .pw-wrap { position: relative; margin: 16px 0 8px; }
+        .pw-input {
+            width: 100%;
+            padding: 13px 44px 13px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--ios-input-border);
+            background: var(--ios-pass-bg);
+            color: var(--ios-text);
+            font-size: 0.96rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-align: center;
+            font-family: inherit;
+        }
+        .pw-input:focus {
+            outline: none;
+            border-color: var(--ios-blue);
+            box-shadow: 0 0 0 3.5px var(--ios-blue-soft);
+        }
+        .pw-toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: var(--ios-gray);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 6px;
+        }
+        .lock-error {
+            min-height: 18px;
+            font-size: 0.78rem;
+            color: var(--ios-red-text);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: calc(10px + var(--safe-top)) calc(14px + var(--safe-right)) 10px calc(14px + var(--safe-left));
+            background: var(--ios-glass);
+            backdrop-filter: saturate(180%) blur(24px);
+            -webkit-backdrop-filter: saturate(180%) blur(24px);
+            border-bottom: 0.5px solid var(--ios-sep);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .navbar-inner { max-width: 980px; margin: 0 auto; }
+        .nav-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .brand-block h1 {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .brand-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+        .brand-sub { font-size: 0.72rem; color: var(--ios-text-secondary); font-weight: 500; }
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--ios-pill-bg);
+            border: 0.5px solid var(--ios-sep);
+            color: var(--ios-text-secondary);
+        }
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--ios-gray);
+        }
+        .sync-dot.online { background: var(--ios-green); box-shadow: 0 0 0 3px var(--ios-green-soft); }
+        .sync-dot.loading { background: var(--ios-orange); animation: pulse 1s infinite; }
+        .sync-dot.local { background: var(--ios-orange); box-shadow: 0 0 0 3px var(--ios-orange-soft); }
+        .sync-dot.offline { background: var(--ios-red); box-shadow: 0 0 0 3px var(--ios-red-soft); }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .nav-icon-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .btn-icon-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 0.5px solid var(--ios-sep);
+            background: var(--ios-chip-bg);
+            color: var(--ios-text-secondary);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: transform 0.15s var(--spring), background-color 0.2s;
+            flex-shrink: 0;
+        }
+        .btn-icon-circle:active { transform: scale(0.9); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 9px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 1px;
+        }
+        .nav-actions::-webkit-scrollbar { display: none; }
+        .chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 0.5px solid var(--ios-sep);
+            background: var(--ios-chip-bg);
+            color: var(--ios-text);
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: inherit;
+            transition: transform 0.16s var(--spring), background-color 0.18s;
+        }
+        .chip-btn:active { transform: scale(0.95); }
+        .chip-sync.spinning .sync-icon { display: inline-block; animation: spin 0.8s linear infinite; }
+        .chip-sheet { color: var(--ios-green-text); border-color: var(--ios-green-border); background: var(--ios-green-soft); }
+        .chip-back { color: var(--ios-blue); border-color: var(--ios-blue-border); background: var(--ios-blue-soft); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (min-width: 720px) {
+            .nav-row-flex {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .nav-actions { margin-top: 0; }
+        }
+
+        /* MAIN WRAP */
+        .main-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 16px calc(14px + var(--safe-right)) calc(32px + var(--safe-bottom)) calc(14px + var(--safe-left));
+        }
+
+        /* SEARCH */
+        .search-wrap { position: relative; margin-bottom: 14px; }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            color: var(--ios-gray);
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 38px 0 38px;
+            border-radius: 12px;
+            border: 0.5px solid var(--ios-card-border);
+            background: var(--ios-card);
+            color: var(--ios-text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            box-shadow: var(--ios-card-shadow);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--ios-blue);
+            box-shadow: 0 0 0 3px var(--ios-blue-soft);
+        }
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: none;
+            background: var(--ios-fill-strong);
+            color: var(--ios-text-secondary);
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+
+        /* SLIDING SEGMENTED CONTROL (MATCH index.html) */
+        .segmented {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--ios-fill);
+            padding: 3px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            user-select: none;
+        }
+        .segment-thumb {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            border-radius: 9.5px;
+            background: var(--ios-thumb-bg);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.34s var(--spring), width 0.34s var(--spring);
+            pointer-events: none;
+        }
+        .seg-btn {
+            position: relative;
+            z-index: 1;
+            border: none;
+            background: transparent;
+            color: var(--ios-text-secondary);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 9px 6px;
+            border-radius: 9.5px;
+            cursor: pointer;
+            transition: color 0.22s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .seg-btn.active { color: var(--ios-text); }
+        .seg-count {
+            font-size: 0.67rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--ios-fill);
+            color: var(--ios-text-secondary);
+        }
+        .seg-btn.active .seg-count { background: var(--ios-blue-soft); color: var(--ios-blue); }
+
+        .tab-content { display: none; animation: fadeIn 0.24s ease-out; }
+        .tab-content.active-tab { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CARDS & FORMS */
+        .card {
+            background: var(--ios-card);
+            border-radius: var(--radius-card);
+            padding: 16px;
+            box-shadow: var(--ios-card-shadow);
+            border: 0.5px solid var(--ios-card-border);
+            margin-bottom: 14px;
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.2s;
+        }
+        .card.edit-mode {
+            border-color: var(--ios-orange);
+            box-shadow: 0 0 0 3px var(--ios-orange-soft), var(--ios-card-shadow);
+        }
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .card-title { margin: 0; font-size: 0.96rem; font-weight: 700; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; }
+        .card-sub { margin: 2px 0 0; font-size: 0.76rem; color: var(--ios-text-secondary); }
+        .edit-badge {
+            display: none;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--ios-orange-soft);
+            color: var(--ios-orange-text);
+            border: 0.5px solid var(--ios-orange-border);
+        }
+        .card.edit-mode .edit-badge { display: inline-flex; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 11px;
+            margin-bottom: 13px;
+        }
+        .form-grid-roster {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 9px;
+            margin-bottom: 13px;
+        }
+        @media (min-width: 640px) { .col-span-2 { grid-column: span 2; } }
+
+        .field { display: flex; flex-direction: column; gap: 5px; }
+        .field label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--ios-text-secondary);
+            padding-left: 2px;
+        }
+        .field input, .field select {
+            width: 100%;
+            height: 40px;
+            padding: 0 12px;
+            border-radius: var(--radius-control);
+            border: 0.5px solid var(--ios-input-border);
+            background: var(--ios-input-bg);
+            color: var(--ios-text);
+            font-family: inherit;
+            font-size: 0.87rem;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+        .field input:focus, .field select:focus {
+            outline: none;
+            background: var(--ios-input-focus-bg);
+            border-color: var(--ios-blue);
+            box-shadow: 0 0 0 3px var(--ios-blue-soft);
+        }
+
+        .form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 38px;
+            padding: 0 15px;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.14s var(--spring), filter 0.18s;
+            white-space: nowrap;
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn:active:not(:disabled) { transform: scale(0.96); }
+        .btn-sm { height: 32px; padding: 0 11px; font-size: 0.76rem; border-radius: 9px; }
+        .btn-primary { background: var(--ios-blue); color: #FFFFFF; }
+        .btn-success { background: var(--ios-green); color: #FFFFFF; }
+        .btn-cloud { background: var(--ios-teal); color: #FFFFFF; }
+        .btn-indigo { background: var(--ios-indigo-soft); color: var(--ios-indigo); border: 0.5px solid var(--ios-indigo-border); }
+        .btn-warning { background: var(--ios-orange-soft); color: var(--ios-orange-text); border: 0.5px solid var(--ios-orange-border); }
+        .btn-danger { background: var(--ios-red-soft); color: var(--ios-red-text); border: 0.5px solid var(--ios-red-border); }
+        .btn-danger-solid { background: var(--ios-red); color: #FFFFFF; }
+        .btn-neutral { background: var(--ios-fill); color: var(--ios-text); }
+
+        .pending-badge {
+            display: none;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            color: #FFFFFF;
+            font-size: 0.67rem;
+            font-weight: 700;
+            align-items: center;
+            justify-content: center;
+        }
+        .pending-badge.show { display: inline-flex; }
+
+        /* TOOLBAR & FILTER PILLS */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .pill {
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 0.5px solid var(--ios-sep);
+            background: var(--ios-input-bg);
+            color: var(--ios-text-secondary);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.18s, color 0.18s;
+        }
+        .pill.active { background: var(--ios-blue); border-color: var(--ios-blue); color: #FFFFFF; }
+
+        /* CLEAN TABLES */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 13px;
+            border: 0.5px solid var(--ios-sep);
+            -webkit-overflow-scrolling: touch;
+        }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 520px; }
+        thead th {
+            background: var(--ios-surface-sub);
+            color: var(--ios-text-secondary);
+            font-size: 0.70rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 0.5px solid var(--ios-sep);
+            white-space: nowrap;
+        }
+        tbody td { padding: 10px 12px; border-bottom: 0.5px solid var(--ios-sep); vertical-align: middle; }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover { background: var(--ios-row-hover); }
+        .cell-actions { display: flex; gap: 6px; white-space: nowrap; }
+        .empty-state { text-align: center; padding: 28px 16px !important; color: var(--ios-text-secondary); font-size: 0.85rem; }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tag-blue { background: var(--ios-blue-soft); color: var(--ios-blue-dark); }
+        .tag-pink { background: var(--ios-pink-soft); color: var(--ios-pink-text); }
+        .tag-indigo { background: var(--ios-indigo-soft); color: var(--ios-indigo); }
+        .tag-muted { background: var(--ios-fill); color: var(--ios-text-secondary); }
+
+        /* STATISTIK */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 11px;
+            margin-bottom: 14px;
+        }
+        .kpi-card {
+            background: var(--ios-card);
+            border: 0.5px solid var(--ios-card-border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: var(--ios-card-shadow);
+        }
+        .kpi-label { font-size: 0.72rem; font-weight: 600; color: var(--ios-text-secondary); }
+        .kpi-value { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.03em; margin-top: 3px; line-height: 1.1; }
+        .kpi-sub { font-size: 0.71rem; color: var(--ios-gray); margin-top: 4px; }
+
+        .status-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+        .status-chip {
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--ios-surface-sub);
+            border: 0.5px solid var(--ios-sep);
+        }
+        .status-chip-head { display: flex; align-items: center; gap: 6px; font-size: 0.73rem; font-weight: 600; color: var(--ios-text-secondary); }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .status-chip-val { font-size: 1.25rem; font-weight: 700; margin-top: 2px; letter-spacing: -0.02em; }
+
+        .class-bars { display: flex; flex-direction: column; gap: 10px; }
+        .class-bar-row { display: grid; grid-template-columns: 56px 1fr 94px; align-items: center; gap: 10px; font-size: 0.82rem; }
+        .bar-track { height: 10px; border-radius: 999px; background: var(--ios-fill); overflow: hidden; display: flex; }
+        .bar-seg-l { background: var(--ios-blue); height: 100%; }
+        .bar-seg-p { background: var(--ios-pink-text); height: 100%; }
+        .bar-meta { text-align: right; font-size: 0.74rem; color: var(--ios-text-secondary); white-space: nowrap; }
+
+        .chart-stage {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
+            min-height: 265px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .chart-placeholder {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--ios-text-secondary);
+            font-size: 0.84rem;
+        }
+        .notice-bar {
+            display: none;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 11px;
+            background: var(--ios-orange-soft);
+            border: 0.5px solid var(--ios-orange-border);
+            color: var(--ios-orange-text);
+            font-size: 0.77rem;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+        .notice-bar.show { display: flex; }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid var(--ios-fill-strong);
+            border-top-color: var(--ios-blue);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+        .spinner-white { border-color: rgba(255, 255, 255, 0.35); border-top-color: #FFFFFF; }
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--ios-overlay-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1500;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: var(--ios-dialog-bg);
+            border: 0.5px solid var(--ios-sep);
+            border-radius: 22px;
+            padding: 22px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+            animation: popIn 0.22s var(--spring);
+        }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+        .modal-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
+        .modal-desc { margin: 0 0 14px; font-size: 0.83rem; color: var(--ios-text-secondary); line-height: 1.45; }
+        .change-list {
+            max-height: 220px;
+            overflow-y: auto;
+            background: var(--ios-input-bg);
+            border: 0.5px solid var(--ios-sep);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.81rem;
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+        .change-list ul { margin: 0; padding-left: 18px; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 8px; }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            bottom: calc(20px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            pointer-events: none;
+            width: min(92vw, 420px);
+        }
+        .toast {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: var(--ios-toast-bg);
+            color: #FFFFFF;
+            font-size: 0.81rem;
+            font-weight: 500;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(12px);
+            animation: fadeIn 0.22s ease;
+        }
+        .toast-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .toast.success .toast-dot { background: var(--ios-green); }
+        .toast.error .toast-dot { background: var(--ios-red); }
+        .toast.warning .toast-dot { background: var(--ios-orange); }
+        .toast.info .toast-dot { background: var(--ios-blue); }
+
+        .footer-credit {
+            text-align: center;
+            margin: 26px 0 8px;
+            font-size: 0.72rem;
+            color: var(--ios-text-secondary);
+            line-height: 1.5;
+        }
+        .hidden-input { display: none; }
+
+        @media (max-width: 520px) {
+            .seg-btn { font-size: 0.73rem; padding: 8px 3px; gap: 3px; }
+            .seg-count { display: none; }
+            .class-bar-row { grid-template-columns: 50px 1fr 78px; gap: 7px; }
+        }
     </style>
 </head>
 <body>
 
-    <!-- MODAL POPUP CHANGELOG DOWNLOAD -->
-    <div id="modalDownload" class="modal-overlay">
-        <div class="modal-box">
-            <h3 style="margin-top:0; color:#1e293b;">📥 Konfirmasi Download CSV</h3>
-            <p style="font-size:0.85rem; color:#64748b; margin-bottom:5px;" id="modalDeskripsi">Riwayat perubahan data:</p>
-            <div id="listPerubahan" class="change-list"></div>
-            <div class="flex-between" style="margin-top: 20px;">
-                <button class="btn-action" style="background:#64748b;" onclick="tutupModal()">Batalkan</button>
-                <button class="btn-action" style="background:#10b981;" onclick="eksekusiDownload()">Lanjut Download</button>
+    <!-- LOCK SCREEN (iOS Frosted Glass, menggantikan prompt() browser) -->
+    <div id="loginOverlay" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <button type="button" class="btn-icon-circle lock-theme-btn" id="btnLockTheme" onclick="toggleThemeMode()" title="Ganti tema tampilan" aria-label="Ganti tema tampilan">🌙</button>
+        <div class="lock-card" id="loginCard">
+            <div class="lock-icon" aria-hidden="true">⚙️</div>
+            <h2 id="loginTitle" style="margin:0 0 4px; font-size:1.22rem; font-weight:700; letter-spacing:-0.02em;">Admin Panel SRT 3</h2>
+            <p style="margin:0; font-size:0.82rem; color:var(--ios-text-secondary);">Masukkan kode akses administrator untuk mengelola database Murid, Guru, Roster &amp; Statistik.</p>
+            <form id="loginForm" onsubmit="submitLogin(event)" autocomplete="off">
+                <div class="pw-wrap">
+                    <input type="password" id="inputKodeAdmin" class="pw-input" placeholder="Kode Akses Admin" autofocus required>
+                    <button type="button" class="pw-toggle" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan kode">👁</button>
+                </div>
+                <div id="loginError" class="lock-error"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%; height:44px; font-size:0.9rem; border-radius:13px;">Buka Panel Admin</button>
+            </form>
+            <div style="margin-top:16px;">
+                <a href="index.html" style="font-size:0.8rem; color:var(--ios-blue); text-decoration:none; font-weight:600;">← Kembali ke Jurnal Harian</a>
             </div>
         </div>
     </div>
 
-    <div class="container">
-        <!-- HEADER -->
-        <div class="header-top">
-            <h1>⚙️ Panel Admin - Jurnal SRT 3</h1>
-            <a href="index.html" class="btn-back">⬅️ Kembali ke Jurnal</a>
+    <!-- MODAL DOWNLOAD CSV (CHANGELOG) -->
+    <div id="modalDownload" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <h3 class="modal-title">Konfirmasi Download CSV</h3>
+            <p class="modal-desc" id="modalDeskripsi">Riwayat perubahan data:</p>
+            <div id="listPerubahan" class="change-list"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-neutral" onclick="tutupModal('modalDownload')">Batalkan</button>
+                <button type="button" class="btn btn-success" onclick="eksekusiDownload()">Lanjut Download</button>
+            </div>
         </div>
-        
-        <!-- PENCARIAN LIVE -->
-        <input type="text" id="inputPencarian" class="search-box" placeholder="🔍 Cari data (Nama, Kelas, Mapel, dll) di sini..." onkeyup="cariDataTabel()">
+    </div>
 
-        <!-- TABS NAVIGASI -->
-        <div class="tab-container">
-            <button class="tab-btn active" onclick="switchTab('manajemenSiswa', this)">👥 Murid</button>
-            <button class="tab-btn" onclick="switchTab('manajemenGuru', this)">👨‍🏫 Guru</button>
-            <button class="tab-btn" onclick="switchTab('manajemenRoster', this)">📅 Roster</button>
-            <button class="tab-btn" onclick="switchTab('manajemenGrafik', this)">📈 Statistik & Tren</button>
+    <!-- MODAL KONFIRMASI UMUM -->
+    <div id="modalConfirm" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <h3 class="modal-title" id="confirmTitle">Konfirmasi</h3>
+            <p class="modal-desc" id="confirmDesc"></p>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-neutral" onclick="tutupModal('modalConfirm')">Batal</button>
+                <button type="button" class="btn btn-primary" id="confirmOkBtn" onclick="eksekusiConfirm()">Ya, Lanjutkan</button>
+            </div>
         </div>
+    </div>
 
-        <!-- TAB MURID -->
-        <div id="manajemenSiswa" class="tab-content active-tab">
-            <div class="card-panel">
-                <h3 style="margin-top:0; font-size:1rem;" id="titleFormSiswa">Tambah Data Murid</h3>
-                <div class="form-grid">
-                    <div class="form-group"><label>Kelas</label>
-                        <select id="admKelasSiswa"><option value="VII-1">VII-1</option><option value="VII-2">VII-2</option><option value="VII-3">VII-3</option><option value="VII-4">VII-4</option><option value="VII-5">VII-5</option></select>
+    <!-- NAVBAR (Identik dengan index.html) -->
+    <header class="navbar">
+        <div class="navbar-inner">
+            <div class="nav-row-flex">
+                <div class="nav-top">
+                    <div class="brand-block">
+                        <h1>Panel Admin SRT 3</h1>
+                        <div class="brand-meta">
+                            <span class="brand-sub">Sulawesi Selatan</span>
+                            <span class="sync-pill">
+                                <span class="sync-dot" id="syncDot"></span>
+                                <span id="syncText">Menyiapkan...</span>
+                            </span>
+                        </div>
                     </div>
-                    <div class="form-group"><label>No Absen</label><input type="text" id="admNoSiswa" placeholder="Contoh: 1"></div>
-                    <div class="form-group"><label>Nama Lengkap Murid</label><input type="text" id="admNamaSiswa" placeholder="Nama Lengkap"></div>
-                    <div class="form-group"><label>L/P</label><select id="admJpSiswa"><option value="L">Laki-Laki (L)</option><option value="P">Perempuan (P)</option></select></div>
-                </div>
-                <button class="btn-action" onclick="simpanSiswa()">💾 Simpan Data Murid</button>
-                <button class="btn-action" style="background:#64748b; display:none;" id="btnBatalSiswa" onclick="batalEditSiswa()">Batal Edit</button>
-            </div>
-
-            <div class="flex-between">
-                <h4 style="margin:0;">Daftar Murid Tersimpan</h4>
-                <div>
-                    <button class="btn-cloud" onclick="backupKeDrive('murid.csv', 'Kelas,No,Nama Siswa,L/P', dbSiswa, i=>`${i.kelas},${i.no},${i.nama},${i.lp}`)">☁️ Backup Cloud</button>
-                    <button class="btn-download" onclick="previewDownload('siswa', 'murid.csv', 'Kelas,No,Nama Siswa,L/P', dbSiswa, i=>`${i.kelas},${i.no},${i.nama},${i.lp}`)">⬇️ Download</button>
-                </div>
-            </div>
-            <div style="overflow-x:auto;"><table id="tabelAdminSiswa"><thead><tr><th>Kelas</th><th>No</th><th>Nama Murid</th><th>L/P</th><th>Aksi</th></tr></thead><tbody><tr><td colspan="5" align="center">Memuat data...</td></tr></tbody></table></div>
-        </div>
-
-        <!-- TAB GURU -->
-        <div id="manajemenGuru" class="tab-content">
-            <div class="card-panel">
-                <h3 style="margin-top:0; font-size:1rem;" id="titleFormGuru">Tambah Data Guru & Mapel</h3>
-                <div class="form-grid">
-                    <div class="form-group"><label>Kode Mapel (Singkatan)</label><input type="text" id="admKodeGuru" placeholder="KODING"></div>
-                    <div class="form-group"><label>Nama Mata Pelajaran</label><input type="text" id="admMapelGuru" placeholder="Koding & Kecerdasan Artifisial"></div>
-                    <div class="form-group" style="grid-column: span 2;"><label>Nama Lengkap Guru Pengampu</label><input type="text" id="admNamaGuru" placeholder="Gr. Nur Darmawansyah, S.Pd"></div>
-                </div>
-                <button class="btn-action" onclick="simpanGuru()">💾 Simpan Data Guru</button>
-                <button class="btn-action" style="background:#64748b; display:none;" id="btnBatalGuru" onclick="batalEditGuru()">Batal Edit</button>
-            </div>
-
-            <div class="flex-between">
-                <h4 style="margin:0;">Daftar Guru & Mapel</h4>
-                <div>
-                    <button class="btn-cloud" onclick="backupKeDrive('guru.csv', 'Kode,Mata Pelajaran,Nama Guru', dbGuru, i=>`${i.kode},${i.mapel},${i.nama}`)">☁️ Backup Cloud</button>
-                    <button class="btn-download" onclick="previewDownload('guru', 'guru.csv', 'Kode,Mata Pelajaran,Nama Guru', dbGuru, i=>`${i.kode},${i.mapel},${i.nama}`)">⬇️ Download</button>
-                </div>
-            </div>
-            <div style="overflow-x:auto;"><table id="tabelAdminGuru"><thead><tr><th>Kode</th><th>Mata Pelajaran</th><th>Nama Guru</th><th>Aksi</th></tr></thead><tbody><tr><td colspan="4" align="center">Memuat data...</td></tr></tbody></table></div>
-        </div>
-
-        <!-- TAB ROSTER -->
-        <div id="manajemenRoster" class="tab-content">
-            <div class="card-panel">
-                <h3 style="margin-top:0; font-size:1rem;" id="titleFormRoster">Tambah Jadwal Roster</h3>
-                <div class="form-grid">
-                    <div class="form-group"><label>Hari</label><select id="admRosterHari"><option value="Senin">Senin</option><option value="Selasa">Selasa</option><option value="Rabu">Rabu</option><option value="Kamis">Kamis</option><option value="Jumat">Jumat</option></select></div>
-                    <div class="form-group"><label>Jam Ke-</label><select id="admRosterJam"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></div>
-                    <div class="form-group"><label>VII-1 (Kode Mapel)</label><input type="text" id="admRosterVII1" placeholder="Kode"></div>
-                    <div class="form-group"><label>VII-2 (Kode Mapel)</label><input type="text" id="admRosterVII2" placeholder="Kode"></div>
-                    <div class="form-group"><label>VII-3 (Kode Mapel)</label><input type="text" id="admRosterVII3" placeholder="Kode"></div>
-                    <div class="form-group"><label>VII-4 (Kode Mapel)</label><input type="text" id="admRosterVII4" placeholder="Kode"></div>
-                    <div class="form-group"><label>VII-5 (Kode Mapel)</label><input type="text" id="admRosterVII5" placeholder="Kode"></div>
-                </div>
-                <button class="btn-action" onclick="simpanRoster()">💾 Simpan Roster</button>
-                <button class="btn-action" style="background:#64748b; display:none;" id="btnBatalRoster" onclick="batalEditRoster()">Batal Edit</button>
-            </div>
-
-            <div class="flex-between">
-                <h4 style="margin:0;">Jadwal Roster Aktif</h4>
-                <div>
-                    <button class="btn-cloud" onclick="backupKeDrive('roster.csv', 'Hari,Jam,VII-1,VII-2,VII-3,VII-4,VII-5', dbRoster, i=>`${i.hari},${i.jam},${i.v1},${i.v2},${i.v3},${i.v4},${i.v5}`)">☁️ Backup Cloud</button>
-                    <button class="btn-download" onclick="previewDownload('roster', 'roster.csv', 'Hari,Jam,VII-1,VII-2,VII-3,VII-4,VII-5', dbRoster, i=>`${i.hari},${i.jam},${i.v1},${i.v2},${i.v3},${i.v4},${i.v5}`)">⬇️ Download</button>
-                </div>
-            </div>
-            <div style="overflow-x:auto;"><table id="tabelAdminRoster"><thead><tr><th>Hari</th><th>Jam</th><th>VII-1</th><th>VII-2</th><th>VII-3</th><th>VII-4</th><th>VII-5</th><th>Aksi</th></tr></thead><tbody><tr><td colspan="8" align="center">Memuat data...</td></tr></tbody></table></div>
-        </div>
-
-        <!-- TAB STATISTIK & TREN -->
-        <div id="manajemenGrafik" class="tab-content">
-            <div class="card-panel" style="text-align: center;">
-                <h3 style="margin-top:0; color:#1e293b;">📈 Dashboard Statistik & Tren Kemangkiran Murid</h3>
-                <p style="font-size:0.85rem; color:#64748b;">Pantau frekuensi ketidakhadiran murid berdasarkan rentang waktu</p>
-                
-                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 15px 0;">
-                    <div style="background:#fff; padding:12px 20px; border-radius:8px; border:1px solid var(--border-color); min-width: 120px;">
-                        <div style="font-size:0.75rem; color:#64748b;">Total Murid</div>
-                        <div id="statTotalSiswa" style="font-size:1.3rem; font-weight:700; color:#4f46e5;">0</div>
-                    </div>
-                    <div style="background:#fff; padding:12px 20px; border-radius:8px; border:1px solid var(--border-color); min-width: 120px;">
-                        <div style="font-size:0.75rem; color:#64748b;">Total Mapel/Guru</div>
-                        <div id="statTotalGuru" style="font-size:1.3rem; font-weight:700; color:#0ea5e9;">0</div>
-                    </div>
-                    <div style="background:#fff; padding:12px 20px; border-radius:8px; border:1px solid var(--border-color); min-width: 120px;">
-                        <div style="font-size:0.75rem; color:#64748b;">Total Jam Roster</div>
-                        <div id="statTotalRoster" style="font-size:1.3rem; font-weight:700; color:#10b981;">0</div>
+                    <div class="nav-icon-actions">
+                        <button type="button" class="btn-icon-circle" id="btnThemeToggle" onclick="toggleThemeMode()" title="Ganti tema tampilan" aria-label="Ganti tema tampilan">🌙</button>
+                        <button type="button" class="btn-icon-circle" onclick="kunciAdmin()" title="Kunci Panel Admin" aria-label="Kunci panel admin">🔒</button>
                     </div>
                 </div>
+                <div class="nav-actions">
+                    <button type="button" class="chip-btn chip-sync" id="btnSyncDb" onclick="muatSemuaData(true)">
+                        <span class="sync-icon">↻</span> Sync
+                    </button>
+                    <button type="button" class="chip-btn" id="btnBackupSheet" onclick="konfirmasiBackupSpreadsheet()">
+                        ☁️ Backup Sheet
+                    </button>
+                    <a href="#" target="_blank" rel="noopener" class="chip-btn chip-sheet" id="linkSheetBtn" style="display:none;">
+                        📊 Sheet
+                    </a>
+                    <a href="index.html" class="chip-btn chip-back">← Jurnal</a>
+                </div>
             </div>
+        </div>
+    </header>
 
-            <div class="card-panel">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
-                    <h4 style="margin:0;">📊 Grafik Frekuensi Kemangkiran Murid</h4>
+    <main class="main-wrap">
+
+        <!-- SEARCH -->
+        <div class="search-wrap" id="searchContainer">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="inputPencarian" class="search-input" placeholder="Cari nama murid, kelas, kode mapel, guru, atau hari..." oninput="onSearchInput()">
+            <button type="button" id="btnClearSearch" class="search-clear" onclick="clearSearch()" aria-label="Hapus pencarian">×</button>
+        </div>
+
+        <!-- SLIDING SEGMENTED CONTROL -->
+        <nav class="segmented" id="mainSegmented" role="tablist" aria-label="Menu Admin">
+            <div class="segment-thumb" id="segmentThumb"></div>
+            <button type="button" role="tab" class="seg-btn active" onclick="switchTab('manajemenSiswa', this)">
+                <span>Murid</span>
+                <span class="seg-count" id="badgeCountSiswa">0</span>
+            </button>
+            <button type="button" role="tab" class="seg-btn" onclick="switchTab('manajemenGuru', this)">
+                <span>Guru</span>
+                <span class="seg-count" id="badgeCountGuru">0</span>
+            </button>
+            <button type="button" role="tab" class="seg-btn" onclick="switchTab('manajemenRoster', this)">
+                <span>Roster</span>
+                <span class="seg-count" id="badgeCountRoster">0</span>
+            </button>
+            <button type="button" role="tab" class="seg-btn" onclick="switchTab('manajemenGrafik', this)">
+                <span>Statistik</span>
+            </button>
+        </nav>
+
+        <datalist id="daftarKodeMapel"></datalist>
+
+        <!-- TAB 1: MURID -->
+        <section id="manajemenSiswa" class="tab-content active-tab">
+            <div class="card" id="cardFormSiswa">
+                <div class="card-header">
                     <div>
-                        <label style="font-size:0.75rem; font-weight:600; margin-right:5px;">Filter Periode:</label>
-                        <select id="dropdownFilterWaktu" style="padding:6px 10px; font-size:0.8rem; border-radius:6px; cursor: pointer;" onchange="muatDataStatistikKemangkiran()">
+                        <h2 class="card-title">
+                            <span id="titleFormSiswa">Tambah Data Murid</span>
+                            <span class="edit-badge">Mode Edit</span>
+                        </h2>
+                        <p class="card-sub">Header CSV sinkron dengan tab <b>MURID</b> (Kelas, No, Nama, L/P). Edit lokal disimpan ke CSV via Backup/Download.</p>
+                    </div>
+                </div>
+                <form onsubmit="event.preventDefault(); simpanSiswa();">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="admKelasSiswa">Kelas</label>
+                            <select id="admKelasSiswa"></select>
+                        </div>
+                        <div class="field">
+                            <label for="admNoSiswa">No. Absen</label>
+                            <input type="number" min="1" id="admNoSiswa" placeholder="Contoh: 1" required>
+                        </div>
+                        <div class="field col-span-2">
+                            <label for="admNamaSiswa">Nama Lengkap Murid</label>
+                            <input type="text" id="admNamaSiswa" placeholder="Nama lengkap sesuai absen" required>
+                        </div>
+                        <div class="field">
+                            <label for="admJpSiswa">L/P</label>
+                            <select id="admJpSiswa">
+                                <option value="L">Laki-Laki (L)</option>
+                                <option value="P">Perempuan (P)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSimpanSiswa">Simpan Data Murid</button>
+                        <button type="button" class="btn btn-neutral" style="display:none;" id="btnBatalSiswa" onclick="batalEditSiswa()">Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="toolbar">
+                    <div>
+                        <h3 class="card-title">Daftar Murid Tersimpan</h3>
+                        <p class="card-sub" id="metaSiswa">Memuat data...</p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <input type="file" id="importSiswaFile" class="hidden-input" accept=".csv,text/csv" onchange="importCSVFile('siswa', event)">
+                        <button type="button" class="btn btn-neutral btn-sm" onclick="document.getElementById('importSiswaFile').click()">Import CSV</button>
+                        <button type="button" class="btn btn-cloud btn-sm" id="btnCloudSiswa" onclick="konfirmasiBackupCSV('siswa', 'murid.csv', HEADERS.siswa, dbSiswa, rowSiswa, this)">
+                            <span>Backup CSV</span>
+                            <span class="pending-badge" id="pendingCloudSiswa">0</span>
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="previewDownload('siswa', 'murid.csv', HEADERS.siswa, dbSiswa, rowSiswa)">
+                            <span>Download CSV</span>
+                            <span class="pending-badge" id="pendingDlSiswa">0</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="filter-pills" id="filterKelasPills"></div>
+                <div class="table-wrap">
+                    <table id="tabelAdminSiswa">
+                        <thead>
+                            <tr><th>Kelas</th><th>No</th><th>Nama Murid</th><th>L/P</th><th style="width:130px;">Aksi</th></tr>
+                        </thead>
+                        <tbody><tr><td colspan="5" class="empty-state"><span class="spinner"></span> Memuat data...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: GURU -->
+        <section id="manajemenGuru" class="tab-content">
+            <div class="card" id="cardFormGuru">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">
+                            <span id="titleFormGuru">Tambah Data Guru &amp; Mapel</span>
+                            <span class="edit-badge">Mode Edit</span>
+                        </h2>
+                        <p class="card-sub">Kode mapel otomatis mengisi daftar saran pada tab Roster.</p>
+                    </div>
+                </div>
+                <form onsubmit="event.preventDefault(); simpanGuru();">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="admKodeGuru">Kode Mapel</label>
+                            <input type="text" id="admKodeGuru" placeholder="Contoh: KKA / MTK" required style="text-transform:uppercase;">
+                        </div>
+                        <div class="field">
+                            <label for="admMapelGuru">Mata Pelajaran</label>
+                            <input type="text" id="admMapelGuru" placeholder="Koding dan Kecerdasan Artifisial" required>
+                        </div>
+                        <div class="field col-span-2">
+                            <label for="admNamaGuru">Nama Lengkap Guru</label>
+                            <input type="text" id="admNamaGuru" placeholder="Contoh: Nur Darmawansyah, S.Pd.">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSimpanGuru">Simpan Data Guru</button>
+                        <button type="button" class="btn btn-neutral" style="display:none;" id="btnBatalGuru" onclick="batalEditGuru()">Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="toolbar">
+                    <div>
+                        <h3 class="card-title">Daftar Guru &amp; Mapel</h3>
+                        <p class="card-sub" id="metaGuru">Memuat data...</p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <input type="file" id="importGuruFile" class="hidden-input" accept=".csv,text/csv" onchange="importCSVFile('guru', event)">
+                        <button type="button" class="btn btn-neutral btn-sm" onclick="document.getElementById('importGuruFile').click()">Import CSV</button>
+                        <button type="button" class="btn btn-cloud btn-sm" id="btnCloudGuru" onclick="konfirmasiBackupCSV('guru', 'guru.csv', HEADERS.guru, dbGuru, rowGuru, this)">
+                            <span>Backup CSV</span>
+                            <span class="pending-badge" id="pendingCloudGuru">0</span>
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="previewDownload('guru', 'guru.csv', HEADERS.guru, dbGuru, rowGuru)">
+                            <span>Download CSV</span>
+                            <span class="pending-badge" id="pendingDlGuru">0</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table id="tabelAdminGuru">
+                        <thead>
+                            <tr><th>Kode</th><th>Mata Pelajaran</th><th>Nama Guru</th><th style="width:130px;">Aksi</th></tr>
+                        </thead>
+                        <tbody><tr><td colspan="4" class="empty-state"><span class="spinner"></span> Memuat data...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ROSTER -->
+        <section id="manajemenRoster" class="tab-content">
+            <div class="card" id="cardFormRoster">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">
+                            <span id="titleFormRoster">Tambah Jadwal Roster</span>
+                            <span class="edit-badge">Mode Edit</span>
+                        </h2>
+                        <p class="card-sub">Mengikuti kolom tab <b>ROSTER</b> Spreadsheet (VII-1 s.d. VII-5). Pilih atau ketik kode mapel.</p>
+                    </div>
+                </div>
+                <form onsubmit="event.preventDefault(); simpanRoster();">
+                    <div class="form-grid-roster">
+                        <div class="field">
+                            <label for="admRosterHari">Hari</label>
+                            <select id="admRosterHari">
+                                <option value="Senin">Senin</option>
+                                <option value="Selasa">Selasa</option>
+                                <option value="Rabu">Rabu</option>
+                                <option value="Kamis">Kamis</option>
+                                <option value="Jumat">Jumat</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="admRosterJam">Jam Ke-</label>
+                            <select id="admRosterJam">
+                                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                                <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                            </select>
+                        </div>
+                        <div class="field"><label for="admRosterVII1">VII-1</label><input type="text" id="admRosterVII1" list="daftarKodeMapel" placeholder="Kode" style="text-transform:uppercase;"></div>
+                        <div class="field"><label for="admRosterVII2">VII-2</label><input type="text" id="admRosterVII2" list="daftarKodeMapel" placeholder="Kode" style="text-transform:uppercase;"></div>
+                        <div class="field"><label for="admRosterVII3">VII-3</label><input type="text" id="admRosterVII3" list="daftarKodeMapel" placeholder="Kode" style="text-transform:uppercase;"></div>
+                        <div class="field"><label for="admRosterVII4">VII-4</label><input type="text" id="admRosterVII4" list="daftarKodeMapel" placeholder="Kode" style="text-transform:uppercase;"></div>
+                        <div class="field"><label for="admRosterVII5">VII-5</label><input type="text" id="admRosterVII5" list="daftarKodeMapel" placeholder="Kode" style="text-transform:uppercase;"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSimpanRoster">Simpan Roster</button>
+                        <button type="button" class="btn btn-neutral" style="display:none;" id="btnBatalRoster" onclick="batalEditRoster()">Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="toolbar">
+                    <div>
+                        <h3 class="card-title">Jadwal Roster Aktif</h3>
+                        <p class="card-sub" id="metaRoster">Memuat data...</p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <input type="file" id="importRosterFile" class="hidden-input" accept=".csv,text/csv" onchange="importCSVFile('roster', event)">
+                        <button type="button" class="btn btn-neutral btn-sm" onclick="document.getElementById('importRosterFile').click()">Import CSV</button>
+                        <button type="button" class="btn btn-cloud btn-sm" id="btnCloudRoster" onclick="konfirmasiBackupCSV('roster', 'roster.csv', HEADERS.roster, dbRoster, rowRoster, this)">
+                            <span>Backup CSV</span>
+                            <span class="pending-badge" id="pendingCloudRoster">0</span>
+                        </button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="previewDownload('roster', 'roster.csv', HEADERS.roster, dbRoster, rowRoster)">
+                            <span>Download CSV</span>
+                            <span class="pending-badge" id="pendingDlRoster">0</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="filter-pills" id="filterHariPills">
+                    <button type="button" class="pill active" onclick="setFilterHari('ALL', this)">Semua Hari</button>
+                    <button type="button" class="pill" onclick="setFilterHari('Senin', this)">Senin</button>
+                    <button type="button" class="pill" onclick="setFilterHari('Selasa', this)">Selasa</button>
+                    <button type="button" class="pill" onclick="setFilterHari('Rabu', this)">Rabu</button>
+                    <button type="button" class="pill" onclick="setFilterHari('Kamis', this)">Kamis</button>
+                    <button type="button" class="pill" onclick="setFilterHari('Jumat', this)">Jumat</button>
+                </div>
+                <div class="table-wrap">
+                    <table id="tabelAdminRoster">
+                        <thead>
+                            <tr><th>Hari</th><th>Jam</th><th>VII-1</th><th>VII-2</th><th>VII-3</th><th>VII-4</th><th>VII-5</th><th style="width:130px;">Aksi</th></tr>
+                        </thead>
+                        <tbody><tr><td colspan="8" class="empty-state"><span class="spinner"></span> Memuat data...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: STATISTIK & TREN -->
+        <section id="manajemenGrafik" class="tab-content">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Murid</div>
+                    <div class="kpi-value" id="statTotalSiswa" style="color:var(--ios-blue);">0</div>
+                    <div class="kpi-sub" id="statGenderBreakdown">0 L • 0 P</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Guru &amp; Mapel</div>
+                    <div class="kpi-value" id="statTotalGuru" style="color:var(--ios-indigo);">0</div>
+                    <div class="kpi-sub">Entri aktif</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Slot Jam Roster</div>
+                    <div class="kpi-value" id="statTotalRoster" style="color:var(--ios-green);">0</div>
+                    <div class="kpi-sub">Baris jadwal mingguan</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Kelas Aktif</div>
+                    <div class="kpi-value" id="statTotalKelas" style="color:var(--ios-orange);">0</div>
+                    <div class="kpi-sub" id="statKelasList">—</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Grafik Ketidakhadiran Murid</h2>
+                        <p class="card-sub">Standar 4 status: Hadir, Izin, Sakit, Tanpa Keterangan (<code>get_statistik_mangkir</code>).</p>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <select id="dropdownFilterWaktu" style="height:36px; padding:0 10px; border-radius:10px; border:0.5px solid var(--ios-input-border); background:var(--ios-input-bg); color:var(--ios-text); font-family:inherit; font-size:0.82rem;" onchange="muatDataStatistikKemangkiran()">
                             <option value="harian">Hari Ini</option>
-                            <option value="mingguan">Mingguan (7 Hari Terakhir)</option>
-                            <option value="bulanan">Bulanan (Bulan Ini)</option>
+                            <option value="mingguan">Mingguan (7 Hari)</option>
+                            <option value="bulanan" selected>Bulanan (Bulan Ini)</option>
                             <option value="semester">Per Semester (6 Bulan)</option>
                             <option value="tahunan">1 Tahun (Tahun Ini)</option>
                         </select>
+                        <button type="button" class="btn btn-neutral btn-sm" id="btnRefreshStat" style="height:36px;" onclick="muatDataStatistikKemangkiran()">Muat Ulang</button>
                     </div>
                 </div>
-                <div style="max-width: 600px; margin: auto; min-height: 250px;">
+
+                <div id="legacyStatusNotice" class="notice-bar">
+                    <span>⚠️</span>
+                    <span>Backend mengembalikan status versi lama (mis. <b>Bolos / Keluar Kelas / Pulang Duluan</b>). Pastikan yang di-deploy ke Apps Script adalah <b>code.gs.txt</b> (versi 4 status dengan <code>normalizeStatusKehadiran</code>) agar sinkron penuh dengan <code>index.html</code>.</span>
+                </div>
+
+                <div id="statusSummaryGrid" class="status-summary-grid"></div>
+
+                <div class="chart-stage">
                     <canvas id="grafikKemangkiran"></canvas>
+                    <div id="chartPlaceholder" class="chart-placeholder"></div>
                 </div>
             </div>
-        </div>
 
-        <div class="footer-credit">Admin Panel Developer : Nur Darmawansyah | NIP 199709012026211033</div>
-    </div>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Sebaran Murid per Kelas</h3>
+                        <p class="card-sub">
+                            <span style="display:inline-flex; align-items:center; gap:4px; margin-right:10px;"><span class="status-dot" style="background:var(--ios-blue);"></span> Laki-laki</span>
+                            <span style="display:inline-flex; align-items:center; gap:4px;"><span class="status-dot" style="background:var(--ios-pink-text);"></span> Perempuan</span>
+                        </p>
+                    </div>
+                </div>
+                <div id="classDistribution" class="class-bars">
+                    <div style="font-size:0.83rem; color:var(--ios-text-secondary);">Belum ada data murid.</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-credit">
+            Developer: Nur Darmawansyah • NIP 199709012026211033<br>
+            Sinkron Langsung Google Spreadsheet • iOS Fluid UI
+        </footer>
+    </main>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
     <script>
-        // URL WEB APP APPS SCRIPT BAPAK (Pastikan ini URL yang sama persis dengan index.html)
-        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykyATd6xpFu55wbcWvvV3aM7JJT2sHhOmW9F-C03X2-OqUoxP0nfyqgJL0F01AIS_j/exec"; 
+        /* =========================================================
+           KONFIGURASI (IDENTIK DENGAN index.html & code.gs.txt)
+        ========================================================= */
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbykyATd6xpFu55wbcWvvV3aM7JJT2sHhOmW9F-C03X2-OqUoxP0nfyqgJL0F01AIS_j/exec";
+        const ADMIN_CODE = "ADMINSRT3";
+        const IS_GAS_ENV = (typeof google !== "undefined" && google.script && google.script.run);
 
-        let dbSiswa = []; let dbGuru = []; let dbRoster = [];
-        let logPerubahan = { siswa: [], guru: [], roster: [] };
-        let editIdxSiswa = -1; let editIdxGuru = -1; let editIdxRoster = -1;
-        let aksiDownloadTertunda = null; let tipeAktifDownload = "";
-        let chartKemangkiranInstance = null;
-
-        window.onload = async function() {
-            let kodeAdmin = prompt("Masukkan Kode Akses Admin Panel:");
-            if (kodeAdmin !== "ADMINSRT3") {
-                alert("Akses Ditolak: Kode Admin Salah!");
-                window.location.href = "index.html";
-                return;
-            }
-            await loadSemuaCSV();
+        const STORAGE_KEYS = {
+            ADMIN_AUTH: "srt3_admin_auth_ok",
+            THEME: "srt3_theme_mode",
+            DB: "srt3_db_cache_v2"
         };
 
-        // FUNGSI NAVIGASI TAB
-        function switchTab(tabId, btn) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active-tab');
-            btn.classList.add('active');
-            
-            if(tabId === 'manajemenGrafik') {
-                updateDashboardStatistik();
-                muatDataStatistikKemangkiran();
+        const HEADERS = {
+            siswa: "Kelas,No,Nama,L/P",
+            guru: "Kode,Mata Pelajaran,Nama Guru",
+            roster: "Hari,Jam,VII-1,VII-2,VII-3,VII-4,VII-5"
+        };
+
+        const HARI_ORDER = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
+        const STATUS_COLORS = {
+            "hadir": { light: "#34C759", dark: "#30D158" },
+            "izin": { light: "#007AFF", dark: "#0A84FF" },
+            "sakit": { light: "#FF9500", dark: "#FF9F0A" },
+            "tanpa keterangan": { light: "#FF3B30", dark: "#FF453A" },
+            // Fallback bila backend masih memakai code.gs lama
+            "bolos": { light: "#FF3B30", dark: "#FF453A" },
+            "alpha": { light: "#FF3B30", dark: "#FF453A" },
+            "alpa": { light: "#FF3B30", dark: "#FF453A" },
+            "keluar kelas": { light: "#8E8E93", dark: "#98989D" },
+            "pulang duluan": { light: "#5856D6", dark: "#7D7AFF" }
+        };
+        const OFFICIAL_STATUSES = new Set(["hadir", "izin", "sakit", "tanpa keterangan"]);
+
+        let dbKelasList = ["VII-1", "VII-2", "VII-3", "VII-4", "VII-5"];
+        let dbSiswa = [];
+        let dbGuru = [];
+        let dbRoster = [];
+        let logPerubahan = { siswa: [], guru: [], roster: [] };
+        let editIdxSiswa = -1, editIdxGuru = -1, editIdxRoster = -1;
+        let filterKelasAktif = "ALL";
+        let filterHariAktif = "ALL";
+        let aksiDownloadTertunda = null;
+        let tipeAktifDownload = "";
+        let aksiConfirmTertunda = null;
+        let chartKemangkiranInstance = null;
+        let lastStatData = null;
+
+        /* =========================================================
+           TEMA (LIGHT / DARK — SINKRON DENGAN index.html)
+        ========================================================= */
+        function applyTheme(theme, persist) {
+            const resolved = theme === "dark" ? "dark" : "light";
+            document.documentElement.setAttribute("data-theme", resolved);
+            const mc = document.getElementById("metaThemeColor");
+            if (mc) mc.setAttribute("content", resolved === "dark" ? "#000000" : "#F2F2F7");
+            const sb = document.getElementById("metaStatusBarStyle");
+            if (sb) sb.setAttribute("content", resolved === "dark" ? "black-translucent" : "default");
+
+            const iconText = resolved === "dark" ? "☀️" : "🌙";
+            const titleText = resolved === "dark" ? "Aktifkan Light Mode" : "Aktifkan Dark Mode";
+            ["btnThemeToggle", "btnLockTheme"].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) { btn.textContent = iconText; btn.title = titleText; }
+            });
+
+            if (persist) {
+                try { localStorage.setItem(STORAGE_KEYS.THEME, resolved); } catch (e) {}
             }
-            document.getElementById("inputPencarian").value = "";
-            cariDataTabel();
+            if (lastStatData && document.getElementById("manajemenGrafik").classList.contains("active-tab")) {
+                renderGrafikKemangkiran(lastStatData);
+            }
         }
 
-        // FUNGSI PENCARIAN LIVE
-        function cariDataTabel() {
-            let input = document.getElementById("inputPencarian").value.toLowerCase();
-            let activeTab = document.querySelector(".tab-content.active-tab");
-            if (!activeTab) return;
-            activeTab.querySelectorAll("table").forEach(table => {
-                table.querySelectorAll("tbody tr").forEach(row => {
-                    if (row.cells.length === 1) return; // Abaikan baris "Memuat data..."
-                    row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+        function toggleThemeMode() {
+            const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            const next = current === "dark" ? "light" : "dark";
+            applyTheme(next, true);
+            showToast(next === "dark" ? "Dark Mode aktif" : "Light Mode aktif", "info");
+        }
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === STORAGE_KEYS.THEME && (e.newValue === "dark" || e.newValue === "light")) {
+                applyTheme(e.newValue, false);
+            }
+        });
+
+        /* =========================================================
+           STARTUP, LOCK SCREEN & KEYBOARD
+        ========================================================= */
+        window.addEventListener("DOMContentLoaded", () => {
+            const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            applyTheme(cur, false);
+            populateKelasOptions();
+            slideSegmentThumb(document.querySelector(".seg-btn.active"));
+
+            if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === "1") {
+                unlockAdmin();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            slideSegmentThumb(document.querySelector(".seg-btn.active"));
+        });
+
+        window.addEventListener("beforeunload", (e) => {
+            const totalPending = logPerubahan.siswa.length + logPerubahan.guru.length + logPerubahan.roster.length;
+            if (totalPending > 0) { e.preventDefault(); e.returnValue = ""; }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") { tutupModal("modalDownload"); tutupModal("modalConfirm"); }
+        });
+        document.querySelectorAll(".modal-overlay").forEach(ov => {
+            ov.addEventListener("click", (e) => { if (e.target === ov) tutupModal(ov.id); });
+        });
+
+        function submitLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById("inputKodeAdmin");
+            const err = document.getElementById("loginError");
+            const card = document.getElementById("loginCard");
+            if (input.value.trim() === ADMIN_CODE) {
+                err.textContent = "";
+                sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "1");
+                unlockAdmin();
+            } else {
+                err.textContent = "Kode akses salah. Silakan coba lagi.";
+                card.classList.remove("shake");
+                void card.offsetWidth;
+                card.classList.add("shake");
+                input.select();
+            }
+        }
+
+        function unlockAdmin() {
+            document.getElementById("loginOverlay").classList.add("hidden");
+            setTimeout(() => slideSegmentThumb(document.querySelector(".seg-btn.active")), 80);
+            muatSemuaData(false);
+        }
+
+        function kunciAdmin() {
+            const totalPending = logPerubahan.siswa.length + logPerubahan.guru.length + logPerubahan.roster.length;
+            const doLock = () => {
+                sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+                document.getElementById("inputKodeAdmin").value = "";
+                document.getElementById("loginError").textContent = "";
+                document.getElementById("loginOverlay").classList.remove("hidden");
+            };
+            if (totalPending > 0) {
+                bukaConfirm(
+                    "Kunci Panel Admin?",
+                    `Masih ada ${totalPending} perubahan lokal yang belum diunduh/dibackup. Tetap kunci panel?`,
+                    "Ya, Kunci",
+                    true,
+                    doLock
+                );
+            } else {
+                doLock();
+            }
+        }
+
+        function togglePasswordVisibility() {
+            const inp = document.getElementById("inputKodeAdmin");
+            inp.type = inp.type === "password" ? "text" : "password";
+        }
+
+        /* =========================================================
+           HELPERS (XSS, CSV RFC-4180, SORTING, TOAST, CACHE)
+        ========================================================= */
+        function escapeHtml(val) {
+            return String(val == null ? "" : val)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escapeCSV(val) {
+            const s = String(val == null ? "" : val);
+            return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], field = "", inQuotes = false;
+            const clean = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+            for (let i = 0; i < clean.length; i++) {
+                const c = clean[i], next = clean[i + 1];
+                if (inQuotes) {
+                    if (c === '"' && next === '"') { field += '"'; i++; }
+                    else if (c === '"') inQuotes = false;
+                    else field += c;
+                } else {
+                    if (c === '"') inQuotes = true;
+                    else if (c === ",") { row.push(field.trim()); field = ""; }
+                    else if (c === "\r" && next === "\n") {
+                        row.push(field.trim());
+                        if (row.some(x => x !== "")) rows.push(row);
+                        row = []; field = ""; i++;
+                    } else if (c === "\n" || c === "\r") {
+                        row.push(field.trim());
+                        if (row.some(x => x !== "")) rows.push(row);
+                        row = []; field = "";
+                    } else field += c;
+                }
+            }
+            row.push(field.trim());
+            if (row.some(x => x !== "")) rows.push(row);
+            return rows;
+        }
+
+        function rowSiswa(i) { return [i.kelas, i.no, i.nama, i.lp].map(escapeCSV).join(","); }
+        function rowGuru(i) { return [i.kode, i.mapel, i.nama].map(escapeCSV).join(","); }
+        function rowRoster(i) { return [i.hari, i.jam, i.v1, i.v2, i.v3, i.v4, i.v5].map(escapeCSV).join(","); }
+
+        function sortSiswa() {
+            dbSiswa.sort((a, b) => {
+                const kc = String(a.kelas).localeCompare(String(b.kelas), "id", { numeric: true });
+                return kc !== 0 ? kc : ((parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0));
+            });
+        }
+        function sortGuru() {
+            dbGuru.sort((a, b) => String(a.kode).localeCompare(String(b.kode), "id"));
+        }
+        function sortRoster() {
+            dbRoster.sort((a, b) => {
+                const ha = HARI_ORDER.indexOf(a.hari), hb = HARI_ORDER.indexOf(b.hari);
+                const d = (ha === -1 ? 99 : ha) - (hb === -1 ? 99 : hb);
+                return d !== 0 ? d : ((parseInt(a.jam, 10) || 0) - (parseInt(b.jam, 10) || 0));
+            });
+        }
+
+        function readJSON(key, fallback) {
+            try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
+        }
+        function writeJSON(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        function setSyncStatus(mode, text) {
+            document.getElementById("syncDot").className = "sync-dot " + (mode || "");
+            document.getElementById("syncText").textContent = text;
+        }
+
+        function showToast(msg, type = "info") {
+            const box = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            el.className = `toast ${type}`;
+            el.innerHTML = `<span class="toast-dot"></span><span>${escapeHtml(msg)}</span>`;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.2s";
+                setTimeout(() => el.remove(), 220);
+            }, 3000);
+        }
+
+        function updatePendingBadges() {
+            ["siswa", "guru", "roster"].forEach(t => {
+                const cnt = logPerubahan[t].length;
+                const cap = t.charAt(0).toUpperCase() + t.slice(1);
+                ["pendingCloud", "pendingDl"].forEach(p => {
+                    const el = document.getElementById(p + cap);
+                    if (el) { el.textContent = cnt; el.classList.toggle("show", cnt > 0); }
                 });
             });
         }
 
-        // FUNGSI MEMUAT DATA AWAL (CSV)
-        async function loadSemuaCSV() {
+        /* =========================================================
+           TAB & SEGMENT THUMB
+        ========================================================= */
+        function slideSegmentThumb(btn) {
+            const thumb = document.getElementById("segmentThumb");
+            const seg = document.getElementById("mainSegmented");
+            if (!btn || !thumb || !seg || seg.offsetWidth === 0) return;
+            thumb.style.width = btn.offsetWidth + "px";
+            thumb.style.transform = `translateX(${btn.offsetLeft - 3}px)`;
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active-tab"));
+            document.querySelectorAll(".seg-btn").forEach(el => {
+                el.classList.remove("active");
+                el.setAttribute("aria-selected", "false");
+            });
+            document.getElementById(tabId).classList.add("active-tab");
+            btn.classList.add("active");
+            btn.setAttribute("aria-selected", "true");
+            slideSegmentThumb(btn);
+
+            document.getElementById("searchContainer").style.display = tabId === "manajemenGrafik" ? "none" : "block";
+            if (tabId === "manajemenGrafik") {
+                updateDashboardStatistik();
+                muatDataStatistikKemangkiran();
+            } else {
+                renderActiveFilter();
+            }
+        }
+
+        function renderActiveFilter() {
+            const active = document.querySelector(".tab-content.active-tab");
+            if (!active) return;
+            if (active.id === "manajemenSiswa") renderSiswa();
+            else if (active.id === "manajemenGuru") renderGuru();
+            else if (active.id === "manajemenRoster") renderRoster();
+        }
+
+        function onSearchInput() {
+            document.getElementById("btnClearSearch").style.display = document.getElementById("inputPencarian").value ? "flex" : "none";
+            renderActiveFilter();
+        }
+        function clearSearch() {
+            document.getElementById("inputPencarian").value = "";
+            document.getElementById("btnClearSearch").style.display = "none";
+            renderActiveFilter();
+        }
+        function setFilterKelas(kelas, btn) {
+            filterKelasAktif = kelas;
+            document.querySelectorAll("#filterKelasPills .pill").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            renderSiswa();
+        }
+        function setFilterHari(hari, btn) {
+            filterHariAktif = hari;
+            document.querySelectorAll("#filterHariPills .pill").forEach(p => p.classList.remove("active"));
+            btn.classList.add("active");
+            renderRoster();
+        }
+
+        /* =========================================================
+           BACKEND TRANSPORT (GAS -> GET -> POST -> CSV LOKAL)
+        ========================================================= */
+        function normalizeSiswa(raw) {
+            if (Array.isArray(raw)) {
+                return { kelas: String(raw[0] ?? "").trim(), no: String(raw[1] ?? "").trim(), nama: String(raw[2] ?? "").trim(), lp: String(raw[3] ?? "L").trim().toUpperCase() };
+            }
+            return {
+                kelas: String(raw.Kelas ?? raw.kelas ?? "").trim(),
+                no: String(raw.No ?? raw.no ?? "").trim(),
+                nama: String(raw.Nama ?? raw.nama ?? raw["Nama Siswa"] ?? "").trim(),
+                lp: String(raw["L/P"] ?? raw.lp ?? "L").trim().toUpperCase()
+            };
+        }
+        function normalizeGuru(raw) {
+            if (Array.isArray(raw)) {
+                return { kode: String(raw[0] ?? "").trim().toUpperCase(), mapel: String(raw[1] ?? "").trim(), nama: String(raw[2] ?? "").trim() };
+            }
+            return {
+                kode: String(raw.Kode ?? raw.kode ?? "").trim().toUpperCase(),
+                mapel: String(raw["Mata Pelajaran"] ?? raw.mapel ?? "").trim(),
+                nama: String(raw["Nama Guru"] ?? raw.nama ?? "").trim()
+            };
+        }
+        function normalizeRoster(raw) {
+            if (Array.isArray(raw)) {
+                return {
+                    hari: String(raw[0] ?? "").trim(), jam: String(raw[1] ?? "").trim(),
+                    v1: String(raw[2] ?? "").trim().toUpperCase(), v2: String(raw[3] ?? "").trim().toUpperCase(),
+                    v3: String(raw[4] ?? "").trim().toUpperCase(), v4: String(raw[5] ?? "").trim().toUpperCase(),
+                    v5: String(raw[6] ?? "").trim().toUpperCase()
+                };
+            }
+            return {
+                hari: String(raw.Hari ?? raw.hari ?? "").trim(),
+                jam: String(raw.Jam ?? raw.jam ?? "").trim(),
+                v1: String(raw["VII-1"] ?? raw.v1 ?? "").trim().toUpperCase(),
+                v2: String(raw["VII-2"] ?? raw.v2 ?? "").trim().toUpperCase(),
+                v3: String(raw["VII-3"] ?? raw.v3 ?? "").trim().toUpperCase(),
+                v4: String(raw["VII-4"] ?? raw.v4 ?? "").trim().toUpperCase(),
+                v5: String(raw["VII-5"] ?? raw.v5 ?? "").trim().toUpperCase()
+            };
+        }
+
+        function parseSiswaCSV(txt) {
+            return parseCSV(txt).slice(1).filter(r => r.length >= 4 && r[2]).map(normalizeSiswa);
+        }
+        function parseGuruCSV(txt) {
+            return parseCSV(txt).slice(1).filter(r => r.length >= 2 && r[0]).map(normalizeGuru);
+        }
+        function parseRosterCSV(txt) {
+            return parseCSV(txt).slice(1).filter(r => r.length >= 7 && r[0]).map(normalizeRoster);
+        }
+
+        function fetchDatabaseBackend() {
+            if (IS_GAS_ENV) {
+                return new Promise((resolve, reject) => {
+                    google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(reject)
+                        .handleClientRequest({ tipe: "get_database" });
+                });
+            }
+            return fetch(`${WEB_APP_URL}?action=get_database&_t=${Date.now()}`).then(r => {
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                return r.json();
+            });
+        }
+
+        function sendPostPayload(payload) {
+            if (IS_GAS_ENV) {
+                return new Promise((resolve, reject) => {
+                    google.script.run
+                        .withSuccessHandler(resolve)
+                        .withFailureHandler(reject)
+                        .handleClientRequest(payload);
+                });
+            }
+            return fetch(WEB_APP_URL, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            }).then(async r => {
+                const txt = await r.text();
+                if (!r.ok) throw new Error("HTTP " + r.status);
+                try { return JSON.parse(txt); } catch (_) { return txt; }
+            });
+        }
+
+        function applyDatabaseObject(db) {
+            if (Array.isArray(db.kelasList) && db.kelasList.length > 0) dbKelasList = db.kelasList;
+            if (db.spreadsheetUrl) {
+                const link = document.getElementById("linkSheetBtn");
+                link.href = db.spreadsheetUrl;
+                link.style.display = "inline-flex";
+            }
+            dbSiswa = Array.isArray(db.murid) ? db.murid.map(normalizeSiswa).filter(x => x.nama) : [];
+            dbGuru = Array.isArray(db.guru) ? db.guru.map(normalizeGuru).filter(x => x.kode) : [];
+            dbRoster = Array.isArray(db.roster) ? db.roster.map(normalizeRoster).filter(x => x.hari) : [];
+            sortSiswa(); sortGuru(); sortRoster();
+        }
+
+        async function muatSemuaData(manual) {
+            const totalPending = logPerubahan.siswa.length + logPerubahan.guru.length + logPerubahan.roster.length;
+            if (manual && totalPending > 0) {
+                bukaConfirm(
+                    "Muat Ulang Database?",
+                    `Ada ${totalPending} perubahan lokal yang belum diunduh/dibackup. Sinkron ulang akan menimpa perubahan tersebut.`,
+                    "Tetap Sinkron",
+                    true,
+                    () => eksekusiMuatSemuaData(manual)
+                );
+                return;
+            }
+            await eksekusiMuatSemuaData(manual);
+        }
+
+        async function eksekusiMuatSemuaData(forceToast) {
+            const btnSync = document.getElementById("btnSyncDb");
+            btnSync.classList.add("spinning");
+            setSyncStatus("loading", "Menyinkron...");
+
+            // Tampilkan cache bersama dari index.html jika masih kosong
+            const cached = readJSON(STORAGE_KEYS.DB, null);
+            if (cached && Array.isArray(cached.murid) && dbSiswa.length === 0) {
+                applyDatabaseObject(cached);
+                refreshAllViews();
+            }
+
+            let source = "none";
             try {
-                let rS = await fetch('murid.csv'); if(rS.ok) parseSiswa(await rS.text());
-                let rG = await fetch('guru.csv'); if(rG.ok) parseGuru(await rG.text());
-                let rR = await fetch('roster.csv'); if(rR.ok) parseRoster(await rR.text());
-            } catch (err) { console.log("Gagal memuat file CSV: " + err); }
-            renderSiswa(); renderGuru(); renderRoster();
+                let db = await fetchDatabaseBackend();
+                if (!db || db.status === "error") throw new Error((db && db.message) || "Respon tidak valid");
+                writeJSON(STORAGE_KEYS.DB, db);
+                applyDatabaseObject(db);
+                source = "cloud";
+                const jam = db.updatedAt ? db.updatedAt.split(" ")[1] : new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+                setSyncStatus("online", "Sinkron " + jam);
+                if (forceToast) showToast("Database tersinkron dari Google Spreadsheet", "success");
+            } catch (err) {
+                console.warn("Gagal dari endpoint get_database, mencoba fallback CSV lokal:", err);
+                const ts = "?t=" + Date.now();
+                try {
+                    const [rS, rG, rR] = await Promise.all([
+                        fetch("murid.csv" + ts).catch(() => null),
+                        fetch("guru.csv" + ts).catch(() => null),
+                        fetch("roster.csv" + ts).catch(() => null)
+                    ]);
+                    if (rS && rS.ok) { dbSiswa = parseSiswaCSV(await rS.text()); source = "local"; }
+                    if (rG && rG.ok) { dbGuru = parseGuruCSV(await rG.text()); source = "local"; }
+                    if (rR && rR.ok) { dbRoster = parseRosterCSV(await rR.text()); source = "local"; }
+                    sortSiswa(); sortGuru(); sortRoster();
+                } catch (_) {}
+
+                if (source === "local") {
+                    setSyncStatus("local", "Mode CSV Lokal");
+                    showToast("Menggunakan data CSV lokal", "warning");
+                } else if (dbSiswa.length > 0) {
+                    setSyncStatus("local", "Cache Offline");
+                    showToast("Gagal terhubung server, menampilkan cache lokal", "warning");
+                } else {
+                    setSyncStatus("offline", "Offline / Kosong");
+                    showToast("Gagal memuat data — cek koneksi atau Import CSV", "error");
+                }
+            } finally {
+                btnSync.classList.remove("spinning");
+                logPerubahan = { siswa: [], guru: [], roster: [] };
+                updatePendingBadges();
+                refreshAllViews();
+            }
         }
 
-        function parseSiswa(txt) { let lines = txt.trim().split('\n'); for(let i=1; i<lines.length; i++){ let c = lines[i].split(','); if(c.length>=4) dbSiswa.push({kelas:c[0], no:c[1], nama:c[2], lp:c[3]}); } }
-        function parseGuru(txt) { let lines = txt.trim().split('\n'); for(let i=1; i<lines.length; i++){ let c = lines[i].split(','); if(c.length>=3) dbGuru.push({kode:c[0], mapel:c[1], nama:c[2]}); } }
-        function parseRoster(txt) { let lines = txt.trim().split('\n'); for(let i=1; i<lines.length; i++){ let c = lines[i].split(','); if(c.length>=7) dbRoster.push({hari:c[0], jam:c[1], v1:c[2], v2:c[3], v3:c[4], v4:c[5], v5:c[6]}); } }
+        function refreshAllViews() {
+            populateKelasOptions();
+            renderFilterKelasPills();
+            syncDatalistMapel();
+            renderSiswa();
+            renderGuru();
+            renderRoster();
+            updateDashboardStatistik();
+            document.getElementById("badgeCountSiswa").textContent = dbSiswa.length;
+            document.getElementById("badgeCountGuru").textContent = dbGuru.length;
+            document.getElementById("badgeCountRoster").textContent = dbRoster.length;
+        }
 
-        // FUNGSI RENDER TABEL (TAMPILAN DATA)
+        function getAllClasses() {
+            const set = new Set([...dbKelasList]);
+            dbSiswa.forEach(s => { if (s.kelas) set.add(s.kelas); });
+            return Array.from(set).sort((a, b) => a.localeCompare(b, "id", { numeric: true }));
+        }
+
+        function populateKelasOptions() {
+            const sel = document.getElementById("admKelasSiswa");
+            const prev = sel.value;
+            sel.innerHTML = getAllClasses().map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+            if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+        }
+
+        function renderFilterKelasPills() {
+            const container = document.getElementById("filterKelasPills");
+            const list = getAllClasses();
+            if (filterKelasAktif !== "ALL" && !list.includes(filterKelasAktif)) filterKelasAktif = "ALL";
+            let html = `<button type="button" class="pill ${filterKelasAktif === "ALL" ? "active" : ""}" onclick="setFilterKelas('ALL', this)">Semua (${dbSiswa.length})</button>`;
+            list.forEach(k => {
+                const cnt = dbSiswa.filter(s => s.kelas === k).length;
+                html += `<button type="button" class="pill ${filterKelasAktif === k ? "active" : ""}" onclick="setFilterKelas('${escapeHtml(k)}', this)">${escapeHtml(k)} (${cnt})</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function syncDatalistMapel() {
+            document.getElementById("daftarKodeMapel").innerHTML = dbGuru
+                .map(g => `<option value="${escapeHtml(g.kode)}">${escapeHtml(g.mapel)}${g.nama ? " — " + escapeHtml(g.nama) : ""}</option>`)
+                .join("");
+        }
+
+        /* =========================================================
+           RENDER TABEL
+        ========================================================= */
         function renderSiswa() {
-            let tbody = document.querySelector('#tabelAdminSiswa tbody'); tbody.innerHTML = "";
-            if(dbSiswa.length === 0) return tbody.innerHTML = `<tr><td colspan="5" align="center">Data murid kosong</td></tr>`;
-            dbSiswa.forEach((itm, idx) => {
-                tbody.innerHTML += `<tr><td>${itm.kelas}</td><td>${itm.no}</td><td>${itm.nama}</td><td>${itm.lp}</td>
-                <td><button class="btn-edit" onclick="editSiswa(${idx})">✏️ Edit</button><button class="btn-delete" onclick="hapusSiswa(${idx})">🗑️ Hapus</button></td></tr>`;
-            }); cariDataTabel();
-        }
-        function renderGuru() {
-            let tbody = document.querySelector('#tabelAdminGuru tbody'); tbody.innerHTML = "";
-            if(dbGuru.length === 0) return tbody.innerHTML = `<tr><td colspan="4" align="center">Data guru kosong</td></tr>`;
-            dbGuru.forEach((itm, idx) => {
-                tbody.innerHTML += `<tr><td><b>${itm.kode}</b></td><td>${itm.mapel}</td><td>${itm.nama}</td>
-                <td><button class="btn-edit" onclick="editGuru(${idx})">✏️ Edit</button><button class="btn-delete" onclick="hapusGuru(${idx})">🗑️ Hapus</button></td></tr>`;
-            }); cariDataTabel();
-        }
-        function renderRoster() {
-            let tbody = document.querySelector('#tabelAdminRoster tbody'); tbody.innerHTML = "";
-            if(dbRoster.length === 0) return tbody.innerHTML = `<tr><td colspan="8" align="center">Data roster kosong</td></tr>`;
-            dbRoster.forEach((itm, idx) => {
-                tbody.innerHTML += `<tr><td><b>${itm.hari}</b></td><td>Jam Ke-${itm.jam}</td><td>${itm.v1}</td><td>${itm.v2}</td><td>${itm.v3}</td><td>${itm.v4}</td><td>${itm.v5}</td>
-                <td><button class="btn-edit" onclick="editRoster(${idx})">✏️ Edit</button><button class="btn-delete" onclick="hapusRoster(${idx})">🗑️ Hapus</button></td></tr>`;
-            }); cariDataTabel();
+            const tbody = document.querySelector("#tabelAdminSiswa tbody");
+            const q = document.getElementById("inputPencarian").value.trim().toLowerCase();
+            const entries = dbSiswa
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => filterKelasAktif === "ALL" || item.kelas === filterKelasAktif)
+                .filter(({ item }) => !q || `${item.kelas} ${item.no} ${item.nama} ${item.lp}`.toLowerCase().includes(q));
+            document.getElementById("metaSiswa").textContent = `Menampilkan ${entries.length} dari ${dbSiswa.length} murid`;
+            if (entries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">${dbSiswa.length === 0 ? "Data murid kosong. Tambah manual atau Import CSV." : "Tidak ada murid cocok dengan filter/pencarian."}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = entries.map(({ item, idx }) => `
+                <tr>
+                    <td><span class="tag tag-indigo">${escapeHtml(item.kelas)}</span></td>
+                    <td><b>${escapeHtml(item.no)}</b></td>
+                    <td>${escapeHtml(item.nama)}</td>
+                    <td><span class="tag ${item.lp === "P" ? "tag-pink" : "tag-blue"}">${escapeHtml(item.lp)}</span></td>
+                    <td><div class="cell-actions">
+                        <button type="button" class="btn btn-warning btn-sm" onclick="editSiswa(${idx})">Edit</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="hapusSiswa(${idx})">Hapus</button>
+                    </div></td>
+                </tr>`).join("");
         }
 
-        // FUNGSI DASHBOARD STATISTIK
+        function renderGuru() {
+            const tbody = document.querySelector("#tabelAdminGuru tbody");
+            const q = document.getElementById("inputPencarian").value.trim().toLowerCase();
+            const entries = dbGuru
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => !q || `${item.kode} ${item.mapel} ${item.nama}`.toLowerCase().includes(q));
+            document.getElementById("metaGuru").textContent = `Menampilkan ${entries.length} dari ${dbGuru.length} guru/mapel`;
+            if (entries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="empty-state">${dbGuru.length === 0 ? "Data guru kosong. Tambah manual atau Import CSV." : "Tidak ada data guru cocok."}</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = entries.map(({ item, idx }) => `
+                <tr>
+                    <td><span class="tag tag-blue">${escapeHtml(item.kode)}</span></td>
+                    <td>${escapeHtml(item.mapel)}</td>
+                    <td>${item.nama ? escapeHtml(item.nama) : '<span style="color:var(--ios-gray); font-style:italic;">Belum diisi</span>'}</td>
+                    <td><div class="cell-actions">
+                        <button type="button" class="btn btn-warning btn-sm" onclick="editGuru(${idx})">Edit</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="hapusGuru(${idx})">Hapus</button>
+                    </div></td>
+                </tr>`).join("");
+        }
+
+        function renderRoster() {
+            const tbody = document.querySelector("#tabelAdminRoster tbody");
+            const q = document.getElementById("inputPencarian").value.trim().toLowerCase();
+            const entries = dbRoster
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => filterHariAktif === "ALL" || item.hari === filterHariAktif)
+                .filter(({ item }) => !q || `${item.hari} jam ${item.jam} ${item.v1} ${item.v2} ${item.v3} ${item.v4} ${item.v5}`.toLowerCase().includes(q));
+            document.getElementById("metaRoster").textContent = `Menampilkan ${entries.length} dari ${dbRoster.length} slot jadwal`;
+            if (entries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="empty-state">${dbRoster.length === 0 ? "Jadwal roster kosong. Tambah manual atau Import CSV." : "Tidak ada jadwal cocok."}</td></tr>`;
+                return;
+            }
+            const cell = (k) => k ? `<span class="tag tag-muted">${escapeHtml(k)}</span>` : `<span style="color:var(--ios-gray);">—</span>`;
+            tbody.innerHTML = entries.map(({ item, idx }) => `
+                <tr>
+                    <td><b>${escapeHtml(item.hari)}</b></td>
+                    <td>Jam ${escapeHtml(item.jam)}</td>
+                    <td>${cell(item.v1)}</td><td>${cell(item.v2)}</td><td>${cell(item.v3)}</td><td>${cell(item.v4)}</td><td>${cell(item.v5)}</td>
+                    <td><div class="cell-actions">
+                        <button type="button" class="btn btn-warning btn-sm" onclick="editRoster(${idx})">Edit</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="hapusRoster(${idx})">Hapus</button>
+                    </div></td>
+                </tr>`).join("");
+        }
+
+        /* =========================================================
+           CRUD MURID, GURU, ROSTER
+        ========================================================= */
+        function simpanSiswa() {
+            const k = document.getElementById("admKelasSiswa").value.trim();
+            const no = document.getElementById("admNoSiswa").value.trim();
+            const nm = document.getElementById("admNamaSiswa").value.trim();
+            const lp = document.getElementById("admJpSiswa").value.trim().toUpperCase();
+            if (!k || !no || !nm) return showToast("Kelas, no absen, dan nama wajib diisi.", "warning");
+
+            const dup = dbSiswa.findIndex((s, i) => i !== editIdxSiswa && s.kelas === k && String(s.no) === String(no));
+            const commit = () => {
+                if (editIdxSiswa === -1) {
+                    dbSiswa.push({ kelas: k, no, nama: nm, lp });
+                    logPerubahan.siswa.push(`Tambah Murid: ${nm} (${k}, No. ${no})`);
+                    showToast(`Murid "${nm}" ditambahkan`, "success");
+                } else {
+                    logPerubahan.siswa.push(`Edit Murid: ${dbSiswa[editIdxSiswa].nama} → ${nm} (${k})`);
+                    dbSiswa[editIdxSiswa] = { kelas: k, no, nama: nm, lp };
+                    batalEditSiswa();
+                    showToast(`Data "${nm}" diperbarui`, "success");
+                }
+                sortSiswa();
+                document.getElementById("admNoSiswa").value = "";
+                document.getElementById("admNamaSiswa").value = "";
+                updatePendingBadges();
+                refreshAllViews();
+            };
+            if (dup !== -1) bukaConfirm("No. Absen Duplikat", `${k} No. ${no} sudah dipakai oleh ${dbSiswa[dup].nama}. Tetap simpan?`, "Tetap Simpan", false, commit);
+            else commit();
+        }
+        function editSiswa(idx) {
+            const dt = dbSiswa[idx]; if (!dt) return;
+            editIdxSiswa = idx; populateKelasOptions();
+            document.getElementById("admKelasSiswa").value = dt.kelas;
+            document.getElementById("admNoSiswa").value = dt.no;
+            document.getElementById("admNamaSiswa").value = dt.nama;
+            document.getElementById("admJpSiswa").value = dt.lp === "P" ? "P" : "L";
+            document.getElementById("titleFormSiswa").textContent = "Edit Data Murid";
+            document.getElementById("btnSimpanSiswa").textContent = "Simpan Perubahan";
+            document.getElementById("btnBatalSiswa").style.display = "inline-flex";
+            document.getElementById("cardFormSiswa").classList.add("edit-mode");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function batalEditSiswa() {
+            editIdxSiswa = -1;
+            document.getElementById("titleFormSiswa").textContent = "Tambah Data Murid";
+            document.getElementById("btnSimpanSiswa").textContent = "Simpan Data Murid";
+            document.getElementById("btnBatalSiswa").style.display = "none";
+            document.getElementById("cardFormSiswa").classList.remove("edit-mode");
+            document.getElementById("admNoSiswa").value = "";
+            document.getElementById("admNamaSiswa").value = "";
+        }
+        function hapusSiswa(idx) {
+            const dt = dbSiswa[idx]; if (!dt) return;
+            bukaConfirm("Hapus Murid?", `Hapus "${dt.nama}" (${dt.kelas}) dari daftar?`, "Hapus", true, () => {
+                logPerubahan.siswa.push(`Hapus Murid: ${dt.nama} (${dt.kelas})`);
+                dbSiswa.splice(idx, 1);
+                if (editIdxSiswa === idx) batalEditSiswa();
+                updatePendingBadges(); refreshAllViews();
+                showToast(`"${dt.nama}" dihapus`, "info");
+            });
+        }
+
+        function simpanGuru() {
+            const kd = document.getElementById("admKodeGuru").value.trim().toUpperCase();
+            const mp = document.getElementById("admMapelGuru").value.trim();
+            const nm = document.getElementById("admNamaGuru").value.trim();
+            if (!kd || !mp) return showToast("Kode mapel dan mata pelajaran wajib diisi.", "warning");
+
+            const dup = dbGuru.findIndex((g, i) => i !== editIdxGuru && g.kode.toUpperCase() === kd);
+            const commit = () => {
+                if (editIdxGuru === -1) {
+                    dbGuru.push({ kode: kd, mapel: mp, nama: nm });
+                    logPerubahan.guru.push(`Tambah Guru: ${kd} — ${nm || mp}`);
+                    showToast(`Guru/Mapel "${kd}" ditambahkan`, "success");
+                } else {
+                    logPerubahan.guru.push(`Edit Guru: ${kd} — ${nm || mp}`);
+                    dbGuru[editIdxGuru] = { kode: kd, mapel: mp, nama: nm };
+                    batalEditGuru();
+                    showToast(`Guru/Mapel "${kd}" diperbarui`, "success");
+                }
+                sortGuru();
+                document.getElementById("admKodeGuru").value = "";
+                document.getElementById("admMapelGuru").value = "";
+                document.getElementById("admNamaGuru").value = "";
+                updatePendingBadges(); refreshAllViews();
+            };
+            if (dup !== -1) bukaConfirm("Kode Mapel Duplikat", `Kode "${kd}" sudah ada (${dbGuru[dup].mapel}). Tetap simpan?`, "Tetap Simpan", false, commit);
+            else commit();
+        }
+        function editGuru(idx) {
+            const dt = dbGuru[idx]; if (!dt) return;
+            editIdxGuru = idx;
+            document.getElementById("admKodeGuru").value = dt.kode;
+            document.getElementById("admMapelGuru").value = dt.mapel;
+            document.getElementById("admNamaGuru").value = dt.nama;
+            document.getElementById("titleFormGuru").textContent = "Edit Data Guru & Mapel";
+            document.getElementById("btnSimpanGuru").textContent = "Simpan Perubahan";
+            document.getElementById("btnBatalGuru").style.display = "inline-flex";
+            document.getElementById("cardFormGuru").classList.add("edit-mode");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function batalEditGuru() {
+            editIdxGuru = -1;
+            document.getElementById("titleFormGuru").textContent = "Tambah Data Guru & Mapel";
+            document.getElementById("btnSimpanGuru").textContent = "Simpan Data Guru";
+            document.getElementById("btnBatalGuru").style.display = "none";
+            document.getElementById("cardFormGuru").classList.remove("edit-mode");
+            document.getElementById("admKodeGuru").value = "";
+            document.getElementById("admMapelGuru").value = "";
+            document.getElementById("admNamaGuru").value = "";
+        }
+        function hapusGuru(idx) {
+            const dt = dbGuru[idx]; if (!dt) return;
+            bukaConfirm("Hapus Data Guru?", `Hapus "${dt.kode} — ${dt.nama || dt.mapel}"?`, "Hapus", true, () => {
+                logPerubahan.guru.push(`Hapus Guru: ${dt.kode} — ${dt.nama || dt.mapel}`);
+                dbGuru.splice(idx, 1);
+                if (editIdxGuru === idx) batalEditGuru();
+                updatePendingBadges(); refreshAllViews();
+                showToast(`Data "${dt.kode}" dihapus`, "info");
+            });
+        }
+
+        function simpanRoster() {
+            const h = document.getElementById("admRosterHari").value.trim();
+            const j = document.getElementById("admRosterJam").value.trim();
+            const v1 = document.getElementById("admRosterVII1").value.trim().toUpperCase();
+            const v2 = document.getElementById("admRosterVII2").value.trim().toUpperCase();
+            const v3 = document.getElementById("admRosterVII3").value.trim().toUpperCase();
+            const v4 = document.getElementById("admRosterVII4").value.trim().toUpperCase();
+            const v5 = document.getElementById("admRosterVII5").value.trim().toUpperCase();
+
+            const dup = dbRoster.findIndex((r, i) => i !== editIdxRoster && r.hari === h && String(r.jam) === String(j));
+            const commit = () => {
+                if (editIdxRoster === -1) {
+                    dbRoster.push({ hari: h, jam: j, v1, v2, v3, v4, v5 });
+                    logPerubahan.roster.push(`Tambah Roster: ${h} Jam ke-${j}`);
+                    showToast(`Roster ${h} Jam ke-${j} ditambahkan`, "success");
+                } else {
+                    logPerubahan.roster.push(`Edit Roster: ${h} Jam ke-${j}`);
+                    dbRoster[editIdxRoster] = { hari: h, jam: j, v1, v2, v3, v4, v5 };
+                    batalEditRoster();
+                    showToast(`Roster ${h} Jam ke-${j} diperbarui`, "success");
+                }
+                sortRoster();
+                ["admRosterVII1", "admRosterVII2", "admRosterVII3", "admRosterVII4", "admRosterVII5"].forEach(id => document.getElementById(id).value = "");
+                updatePendingBadges(); refreshAllViews();
+            };
+            if (dup !== -1) bukaConfirm("Jadwal Duplikat", `Roster ${h} Jam ke-${j} sudah ada. Tetap simpan?`, "Tetap Simpan", false, commit);
+            else commit();
+        }
+        function editRoster(idx) {
+            const dt = dbRoster[idx]; if (!dt) return;
+            editIdxRoster = idx;
+            document.getElementById("admRosterHari").value = dt.hari;
+            document.getElementById("admRosterJam").value = dt.jam;
+            document.getElementById("admRosterVII1").value = dt.v1;
+            document.getElementById("admRosterVII2").value = dt.v2;
+            document.getElementById("admRosterVII3").value = dt.v3;
+            document.getElementById("admRosterVII4").value = dt.v4;
+            document.getElementById("admRosterVII5").value = dt.v5;
+            document.getElementById("titleFormRoster").textContent = "Edit Jadwal Roster";
+            document.getElementById("btnSimpanRoster").textContent = "Simpan Perubahan";
+            document.getElementById("btnBatalRoster").style.display = "inline-flex";
+            document.getElementById("cardFormRoster").classList.add("edit-mode");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function batalEditRoster() {
+            editIdxRoster = -1;
+            document.getElementById("titleFormRoster").textContent = "Tambah Jadwal Roster";
+            document.getElementById("btnSimpanRoster").textContent = "Simpan Roster";
+            document.getElementById("btnBatalRoster").style.display = "none";
+            document.getElementById("cardFormRoster").classList.remove("edit-mode");
+            ["admRosterVII1", "admRosterVII2", "admRosterVII3", "admRosterVII4", "admRosterVII5"].forEach(id => document.getElementById(id).value = "");
+        }
+        function hapusRoster(idx) {
+            const dt = dbRoster[idx]; if (!dt) return;
+            bukaConfirm("Hapus Roster?", `Hapus slot ${dt.hari} Jam ke-${dt.jam}?`, "Hapus", true, () => {
+                logPerubahan.roster.push(`Hapus Roster: ${dt.hari} Jam ke-${dt.jam}`);
+                dbRoster.splice(idx, 1);
+                if (editIdxRoster === idx) batalEditRoster();
+                updatePendingBadges(); refreshAllViews();
+                showToast(`Roster ${dt.hari} Jam ke-${dt.jam} dihapus`, "info");
+            });
+        }
+
+        /* =========================================================
+           IMPORT CSV
+        ========================================================= */
+        function importCSVFile(tipe, event) {
+            const file = event.target.files[0];
+            event.target.value = "";
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const txt = String(reader.result || "");
+                const parsed = tipe === "siswa" ? parseSiswaCSV(txt) : tipe === "guru" ? parseGuruCSV(txt) : parseRosterCSV(txt);
+                if (parsed.length === 0) return showToast("File CSV kosong atau format kolom tidak sesuai.", "error");
+                bukaConfirm(`Impor ${file.name}?`, `Ditemukan ${parsed.length} baris valid. Data tab ${tipe.toUpperCase()} saat ini akan diganti.`, "Ya, Impor", false, () => {
+                    if (tipe === "siswa") { dbSiswa = parsed; sortSiswa(); }
+                    else if (tipe === "guru") { dbGuru = parsed; sortGuru(); }
+                    else { dbRoster = parsed; sortRoster(); }
+                    logPerubahan[tipe].push(`Impor CSV: ${file.name} (${parsed.length} baris)`);
+                    setSyncStatus("local", "Diimpor: " + file.name);
+                    updatePendingBadges(); refreshAllViews();
+                    showToast(`Berhasil impor ${parsed.length} baris`, "success");
+                });
+            };
+            reader.readAsText(file, "UTF-8");
+        }
+
+        /* =========================================================
+           STATISTIK & GRAFIK (4 Status Resmi + Theme Reactive)
+        ========================================================= */
         function updateDashboardStatistik() {
-            document.getElementById('statTotalSiswa').innerText = dbSiswa.length;
-            document.getElementById('statTotalGuru').innerText = dbGuru.length;
-            document.getElementById('statTotalRoster').innerText = dbRoster.length;
+            const countL = dbSiswa.filter(s => s.lp === "L").length;
+            const countP = dbSiswa.filter(s => s.lp === "P").length;
+            const map = {};
+            dbSiswa.forEach(s => {
+                if (!map[s.kelas]) map[s.kelas] = { L: 0, P: 0, total: 0 };
+                if (s.lp === "P") map[s.kelas].P++; else map[s.kelas].L++;
+                map[s.kelas].total++;
+            });
+            const keys = Object.keys(map).sort((a, b) => a.localeCompare(b, "id", { numeric: true }));
+
+            document.getElementById("statTotalSiswa").textContent = dbSiswa.length;
+            document.getElementById("statGenderBreakdown").textContent = `${countL} L • ${countP} P`;
+            document.getElementById("statTotalGuru").textContent = dbGuru.length;
+            document.getElementById("statTotalRoster").textContent = dbRoster.length;
+            document.getElementById("statTotalKelas").textContent = keys.length;
+            document.getElementById("statKelasList").textContent = keys.length ? keys.join(", ") : "—";
+
+            const distEl = document.getElementById("classDistribution");
+            if (keys.length === 0) {
+                distEl.innerHTML = `<div style="font-size:0.83rem; color:var(--ios-text-secondary);">Belum ada data murid.</div>`;
+                return;
+            }
+            const max = Math.max(...keys.map(k => map[k].total), 1);
+            distEl.innerHTML = keys.map(k => {
+                const d = map[k];
+                return `<div class="class-bar-row">
+                    <b>${escapeHtml(k)}</b>
+                    <div class="bar-track" title="${escapeHtml(k)}: ${d.L} L, ${d.P} P">
+                        <div class="bar-seg-l" style="width:${(d.L / max * 100).toFixed(1)}%;"></div>
+                        <div class="bar-seg-p" style="width:${(d.P / max * 100).toFixed(1)}%;"></div>
+                    </div>
+                    <div class="bar-meta"><b>${d.total}</b> (${d.L}L / ${d.P}P)</div>
+                </div>`;
+            }).join("");
+        }
+
+        function setChartPlaceholder(show, html = "") {
+            document.getElementById("grafikKemangkiran").style.display = show ? "none" : "block";
+            const ph = document.getElementById("chartPlaceholder");
+            ph.style.display = show ? "flex" : "none";
+            ph.innerHTML = html;
         }
 
         async function muatDataStatistikKemangkiran() {
-            let filterVal = document.getElementById('dropdownFilterWaktu').value;
-            
+            const filterVal = document.getElementById("dropdownFilterWaktu").value;
+            document.getElementById("statusSummaryGrid").innerHTML = "";
+            document.getElementById("legacyStatusNotice").classList.remove("show");
+            setChartPlaceholder(true, `<span class="spinner"></span><span>Mengambil statistik (${escapeHtml(filterVal)})...</span>`);
+
             try {
-                let response = await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ tipe: 'get_statistik_mangkir', filter: filterVal })
-                });
-                let hasilStat = await response.json();
-                renderGrafikKemangkiran(hasilStat);
-            } catch(e) {
-                console.log("Gagal memuat statistik kemangkiran: " + e.toString());
+                let raw;
+                if (IS_GAS_ENV) {
+                    raw = await sendPostPayload({ tipe: "get_statistik_mangkir", filter: filterVal });
+                } else {
+                    const r = await fetch(`${WEB_APP_URL}?action=get_statistik_mangkir&filter=${encodeURIComponent(filterVal)}&_t=${Date.now()}`);
+                    if (!r.ok) throw new Error("HTTP " + r.status);
+                    raw = await r.json();
+                }
+                const dataStat = (raw && raw.data && typeof raw.data === "object" && !Array.isArray(raw.data)) ? raw.data : raw;
+                if (!dataStat || dataStat.status === "error" || typeof dataStat !== "object" || Object.keys(dataStat).length === 0) {
+                    lastStatData = null;
+                    setChartPlaceholder(true, `<span>Belum ada catatan ketidakhadiran untuk periode <b>${escapeHtml(filterVal)}</b>.</span>`);
+                    return;
+                }
+                lastStatData = dataStat;
+                setChartPlaceholder(false);
+                renderGrafikKemangkiran(dataStat);
+            } catch (err) {
+                console.error(err);
+                lastStatData = null;
+                setChartPlaceholder(true,
+                    `<span style="color:var(--ios-red-text); font-weight:600;">Gagal memuat statistik dari Apps Script.</span>
+                     <button type="button" class="btn btn-primary btn-sm" onclick="muatDataStatistikKemangkiran()">Coba Lagi</button>`
+                );
             }
         }
 
         function renderGrafikKemangkiran(dataStat) {
-            let ctx = document.getElementById('grafikKemangkiran').getContext('2d');
-            if(chartKemangkiranInstance) chartKemangkiranInstance.destroy();
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            const labels = Object.keys(dataStat);
+            const values = labels.map(k => Number(dataStat[k]) || 0);
+            const colors = labels.map(l => {
+                const entry = STATUS_COLORS[String(l).trim().toLowerCase()];
+                return entry ? (isDark ? entry.dark : entry.light) : (isDark ? "#98989D" : "#8E8E93");
+            });
 
-            let labels = Object.keys(dataStat);
-            let values = Object.values(dataStat);
+            document.getElementById("legacyStatusNotice").classList.toggle(
+                "show",
+                labels.some(l => !OFFICIAL_STATUSES.has(String(l).trim().toLowerCase()))
+            );
+
+            const total = values.reduce((a, b) => a + b, 0);
+            document.getElementById("statusSummaryGrid").innerHTML = labels.map((lbl, i) => {
+                const pct = total > 0 ? (values[i] / total * 100).toFixed(1) : "0.0";
+                return `<div class="status-chip">
+                    <div class="status-chip-head"><span class="status-dot" style="background:${colors[i]};"></span><span>${escapeHtml(lbl)}</span></div>
+                    <div class="status-chip-val">${values[i]} <span style="font-size:0.72rem; font-weight:500; color:var(--ios-gray);">(${pct}%)</span></div>
+                </div>`;
+            }).join("");
+
+            const ctx = document.getElementById("grafikKemangkiran").getContext("2d");
+            if (chartKemangkiranInstance) chartKemangkiranInstance.destroy();
 
             chartKemangkiranInstance = new Chart(ctx, {
-                type: 'bar',
+                type: "bar",
                 data: {
-                    labels: labels,
+                    labels,
                     datasets: [{
-                        label: 'Frekuensi Kejadian',
+                        label: "Frekuensi Kejadian",
                         data: values,
-                        backgroundColor: ['#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6', '#10b981'],
-                        borderWidth: 1,
-                        borderRadius: 4
+                        backgroundColor: colors,
+                        borderRadius: 10,
+                        borderSkipped: false,
+                        maxBarThickness: 68
                     }]
                 },
-                options: { 
-                    responsive: true, 
-                    plugins: { 
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
                         legend: { display: false },
-                        title: { display: true, text: 'Distribusi Ketidakhadiran (Sakit, Izin, Bolos, dll)' }
+                        title: {
+                            display: true,
+                            text: "Distribusi Ketidakhadiran Murid",
+                            color: isDark ? "#F2F2F7" : "#1C1C1E",
+                            font: { family: "-apple-system, BlinkMacSystemFont, Inter, sans-serif", size: 14, weight: "600" },
+                            padding: { bottom: 14 }
+                        },
+                        tooltip: {
+                            backgroundColor: isDark ? "#2C2C2E" : "#1C1C1E",
+                            titleColor: "#FFFFFF",
+                            bodyColor: "#F2F2F7",
+                            padding: 10,
+                            cornerRadius: 10
+                        }
                     },
                     scales: {
-                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                        x: { grid: { display: false }, ticks: { color: isDark ? "#EBEBF5" : "#3C3C43", font: { size: 12, weight: "500" } } },
+                        y: { beginAtZero: true, grid: { color: isDark ? "rgba(84,84,88,0.40)" : "rgba(60,60,67,0.10)" }, ticks: { color: isDark ? "#98989D" : "#6C6C70", precision: 0 } }
                     }
                 }
             });
         }
 
-        // --- FUNGSI CRUD MURID ---
-        function simpanSiswa() {
-            let k = document.getElementById('admKelasSiswa').value, no = document.getElementById('admNoSiswa').value;
-            let nm = document.getElementById('admNamaSiswa').value, lp = document.getElementById('admJpSiswa').value;
-            if(!no || !nm) return alert("Nomor absen dan Nama harus diisi!");
-            if(editIdxSiswa === -1) { 
-                dbSiswa.push({kelas:k, no:no, nama:nm, lp:lp}); 
-                logPerubahan.siswa.push(`➕ Tambah Murid: ${nm} (${k})`); 
-            } else { 
-                logPerubahan.siswa.push(`✏️ Edit Murid: ${nm} (${k})`); 
-                dbSiswa[editIdxSiswa] = {kelas:k, no:no, nama:nm, lp:lp}; 
-                batalEditSiswa(); 
-            }
-            document.getElementById('admNoSiswa').value = ""; document.getElementById('admNamaSiswa').value = "";
-            renderSiswa(); alert("Data Murid Tersimpan!");
-        }
-        function editSiswa(idx) {
-            editIdxSiswa = idx; let dt = dbSiswa[idx];
-            document.getElementById('admKelasSiswa').value = dt.kelas; document.getElementById('admNoSiswa').value = dt.no;
-            document.getElementById('admNamaSiswa').value = dt.nama; document.getElementById('admJpSiswa').value = dt.lp;
-            document.getElementById('titleFormSiswa').innerText = "✏️ Mode Edit Murid"; 
-            document.getElementById('btnBatalSiswa').style.display = "inline-block";
-            window.scrollTo({top:0, behavior:'smooth'});
-        }
-        function batalEditSiswa() { 
-            editIdxSiswa = -1; 
-            document.getElementById('titleFormSiswa').innerText = "Tambah Data Murid"; 
-            document.getElementById('btnBatalSiswa').style.display = "none"; 
-            document.getElementById('admNoSiswa').value = ""; document.getElementById('admNamaSiswa').value = ""; 
-        }
-        function hapusSiswa(idx) { 
-            if(confirm("Hapus murid ini dari database?")) { 
-                logPerubahan.siswa.push(`🗑️ Hapus Murid: ${dbSiswa[idx].nama}`); 
-                dbSiswa.splice(idx, 1); 
-                renderSiswa(); 
-            } 
+        /* =========================================================
+           BACKUP CLOUD (CSV & SNAPSHOT SPREADSHEET) + DOWNLOAD
+        ========================================================= */
+        function konfirmasiBackupSpreadsheet() {
+            bukaConfirm(
+                "Backup Spreadsheet ke Drive?",
+                "Mencadangkan isi aktif tab MURID, GURU, dan ROSTER langsung dari Google Spreadsheet ke folder BACKUP_DATABASE_SRT3 di Google Drive.",
+                "Backup Sekarang",
+                false,
+                async () => {
+                    const btn = document.getElementById("btnBackupSheet");
+                    const orig = btn.textContent;
+                    btn.disabled = true; btn.textContent = "⏳ Membackup...";
+                    try {
+                        const res = await sendPostPayload({ tipe: "backup_spreadsheet" });
+                        if (res && res.status === "error") throw new Error(res.message || "Gagal backup");
+                        showToast("Backup Spreadsheet sukses dikirim ke Drive & Telegram", "success");
+                    } catch (e) {
+                        showToast("Backup Spreadsheet gagal: " + (e.message || e), "error");
+                    } finally {
+                        btn.disabled = false; btn.textContent = orig;
+                    }
+                }
+            );
         }
 
-        // --- FUNGSI CRUD GURU ---
-        function simpanGuru() {
-            let kd = document.getElementById('admKodeGuru').value, mp = document.getElementById('admMapelGuru').value, nm = document.getElementById('admNamaGuru').value;
-            if(!kd || !nm) return alert("Kode dan Nama Guru harus diisi!");
-            if(editIdxGuru === -1) { 
-                dbGuru.push({kode:kd, mapel:mp, nama:nm}); 
-                logPerubahan.guru.push(`➕ Tambah Guru: ${nm}`); 
-            } else { 
-                logPerubahan.guru.push(`✏️ Edit Guru: ${nm}`); 
-                dbGuru[editIdxGuru] = {kode:kd, mapel:mp, nama:nm}; 
-                batalEditGuru(); 
-            }
-            document.getElementById('admKodeGuru').value = ""; document.getElementById('admMapelGuru').value = ""; document.getElementById('admNamaGuru').value = "";
-            renderGuru(); alert("Data Guru Tersimpan!");
-        }
-        function editGuru(idx) {
-            editIdxGuru = idx; let dt = dbGuru[idx];
-            document.getElementById('admKodeGuru').value = dt.kode; document.getElementById('admMapelGuru').value = dt.mapel; document.getElementById('admNamaGuru').value = dt.nama;
-            document.getElementById('titleFormGuru').innerText = "✏️ Mode Edit Guru"; 
-            document.getElementById('btnBatalGuru').style.display = "inline-block";
-            window.scrollTo({top:0, behavior:'smooth'});
-        }
-        function batalEditGuru() { 
-            editIdxGuru = -1; 
-            document.getElementById('titleFormGuru').innerText = "Tambah Data Guru & Mapel"; 
-            document.getElementById('btnBatalGuru').style.display = "none"; 
-            document.getElementById('admKodeGuru').value = ""; document.getElementById('admMapelGuru').value = ""; document.getElementById('admNamaGuru').value = ""; 
-        }
-        function hapusGuru(idx) { 
-            if(confirm("Hapus data guru ini?")) { 
-                logPerubahan.guru.push(`🗑️ Hapus Guru: ${dbGuru[idx].nama}`); 
-                dbGuru.splice(idx, 1); 
-                renderGuru(); 
-            } 
+        function konfirmasiBackupCSV(tipe, filename, headerStr, dataArr, rowMapper, btnEl) {
+            if (dataArr.length === 0) return showToast("Data kosong, tidak ada yang bisa dibackup.", "warning");
+            bukaConfirm(
+                "Backup CSV ke Google Drive?",
+                `Kirim cadangan ${filename} (${dataArr.length} baris) dari editor ini ke folder BACKUP_DATABASE_SRT3 di Google Drive?`,
+                "Kirim Backup",
+                false,
+                async () => {
+                    const orig = btnEl.innerHTML;
+                    btnEl.disabled = true;
+                    btnEl.innerHTML = `<span class="spinner spinner-white"></span><span>Mengirim...</span>`;
+                    const csvContent = headerStr + "\n" + dataArr.map(rowMapper).join("\n") + "\n";
+                    try {
+                        const res = await sendPostPayload({ tipe: "backup_database", filename, content: csvContent });
+                        if (res && typeof res === "object" && res.status === "error") throw new Error(res.message || "Error server");
+                        if (typeof res === "string" && /error|gagal/i.test(res)) throw new Error(res);
+                        showToast(`Backup ${filename} tersimpan ke Google Drive`, "success");
+                    } catch (e) {
+                        showToast("Backup gagal: " + (e.message || e), "error");
+                    } finally {
+                        btnEl.disabled = false;
+                        btnEl.innerHTML = orig;
+                        updatePendingBadges();
+                    }
+                }
+            );
         }
 
-        // --- FUNGSI CRUD ROSTER ---
-        function simpanRoster() {
-            let h = document.getElementById('admRosterHari').value, j = document.getElementById('admRosterJam').value;
-            let v1 = document.getElementById('admRosterVII1').value, v2 = document.getElementById('admRosterVII2').value;
-            let v3 = document.getElementById('admRosterVII3').value, v4 = document.getElementById('admRosterVII4').value, v5 = document.getElementById('admRosterVII5').value;
-            if(editIdxRoster === -1) { 
-                dbRoster.push({hari:h, jam:j, v1:v1, v2:v2, v3:v3, v4:v4, v5:v5}); 
-                logPerubahan.roster.push(`➕ Tambah Roster ${h} Jam Ke-${j}`); 
-            } else { 
-                logPerubahan.roster.push(`✏️ Edit Roster ${h} Jam Ke-${j}`); 
-                dbRoster[editIdxRoster] = {hari:h, jam:j, v1:v1, v2:v2, v3:v3, v4:v4, v5:v5}; 
-                batalEditRoster(); 
-            }
-            renderRoster(); alert("Jadwal Roster Tersimpan!");
-        }
-        function editRoster(idx) {
-            editIdxRoster = idx; let dt = dbRoster[idx];
-            document.getElementById('admRosterHari').value = dt.hari; document.getElementById('admRosterJam').value = dt.jam;
-            document.getElementById('admRosterVII1').value = dt.v1; document.getElementById('admRosterVII2').value = dt.v2;
-            document.getElementById('admRosterVII3').value = dt.v3; document.getElementById('admRosterVII4').value = dt.v4; document.getElementById('admRosterVII5').value = dt.v5;
-            document.getElementById('titleFormRoster').innerText = "✏️ Mode Edit Roster"; 
-            document.getElementById('btnBatalRoster').style.display = "inline-block";
-            window.scrollTo({top:0, behavior:'smooth'});
-        }
-        function batalEditRoster() { 
-            editIdxRoster = -1; 
-            document.getElementById('titleFormRoster').innerText = "Tambah Jadwal Roster"; 
-            document.getElementById('btnBatalRoster').style.display = "none"; 
-        }
-        function hapusRoster(idx) { 
-            if(confirm("Hapus jadwal roster ini?")) { 
-                logPerubahan.roster.push(`🗑️ Hapus Roster ${dbRoster[idx].hari} Jam Ke-${dbRoster[idx].jam}`); 
-                dbRoster.splice(idx, 1); 
-                renderRoster(); 
-            } 
-        }
-
-        // --- FUNGSI CLOUD BACKUP ---
-        async function backupKeDrive(filename, headerStr, dataArr, rowMapper) {
-            if(dataArr.length === 0) return alert("Data kosong. Tidak ada yang bisa dibackup.");
-            if(!confirm(`Kirim cadangan (backup) file database ${filename} ke Google Drive sekarang?`)) return;
-
-            let csvContent = headerStr + "\n";
-            dataArr.forEach(item => { csvContent += rowMapper(item) + "\n"; });
-
-            try {
-                let response = await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify({ tipe: 'backup_database', filename: filename, content: csvContent })
-                });
-                let result = await response.text();
-                alert("☁️ Berhasil! File " + filename + " telah diamankan ke folder Google Drive Bapak dan bot Telegram telah diberi notifikasi.");
-            } catch(e) {
-                alert("⚠️ Gagal melakukan backup cloud. Periksa jaringan internet Bapak. Error: " + e.toString());
-            }
-        }
-
-        // --- FUNGSI DOWNLOAD CSV (DENGAN MODAL CHANGELOG) ---
         function previewDownload(tipe, filename, headerStr, dataArr, rowMapper) {
-            if(dataArr.length === 0) return alert("Data kosong. Tidak ada yang bisa diunduh.");
-            
-            let listHtml = "<ul>";
-            if (logPerubahan[tipe].length === 0) {
-                listHtml += "<li style='color:#64748b;'><i>Belum ada perubahan data sejak halaman ini dibuka (Data masih sama dengan di server).</i></li>";
-            } else {
-                logPerubahan[tipe].forEach(log => { listHtml += `<li>${log}</li>`; });
-            }
-            listHtml += "</ul>";
-            
-            document.getElementById("modalDeskripsi").innerHTML = `Anda akan mengunduh pembaruan file <b>${filename}</b>. Berikut ringkasan riwayat modifikasinya:`;
+            if (dataArr.length === 0) return showToast("Data kosong, tidak ada yang bisa diunduh.", "warning");
+            let listHtml = "<ul>" + (logPerubahan[tipe].length === 0
+                ? `<li style="color:var(--ios-text-secondary);"><i>Belum ada perubahan lokal sejak sinkronisasi terakhir.</i></li>`
+                : logPerubahan[tipe].map(l => `<li>${escapeHtml(l)}</li>`).join("")) + "</ul>";
+            document.getElementById("modalDeskripsi").innerHTML = `Anda akan mengunduh <b>${escapeHtml(filename)}</b> (${dataArr.length} baris). Riwayat perubahan:`;
             document.getElementById("listPerubahan").innerHTML = listHtml;
-            document.getElementById("modalDownload").style.display = "flex";
-            
+            document.getElementById("modalDownload").classList.add("open");
+
             tipeAktifDownload = tipe;
             aksiDownloadTertunda = () => {
-                let csvContent = headerStr + "\n";
-                dataArr.forEach(item => { csvContent += rowMapper(item) + "\n"; });
-                let blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                let link = document.createElement("a");
-                link.href = URL.createObjectURL(blob); 
-                link.download = filename; 
-                link.click();
-                logPerubahan[tipeAktifDownload] = []; // Reset log setelah diunduh
+                const csv = "\uFEFF" + headerStr + "\n" + dataArr.map(rowMapper).join("\n") + "\n";
+                const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                logPerubahan[tipeAktifDownload] = [];
+                updatePendingBadges();
+                showToast(`${filename} berhasil diunduh`, "success");
             };
         }
-        function tutupModal() { document.getElementById("modalDownload").style.display = "none"; aksiDownloadTertunda = null; }
-        function eksekusiDownload() { if (aksiDownloadTertunda) aksiDownloadTertunda(); tutupModal(); }
+
+        function eksekusiDownload() { if (aksiDownloadTertunda) aksiDownloadTertunda(); tutupModal("modalDownload"); }
+
+        function bukaConfirm(title, desc, okLabel, isDanger, cb) {
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmDesc").textContent = desc;
+            const ok = document.getElementById("confirmOkBtn");
+            ok.textContent = okLabel || "Ya, Lanjutkan";
+            ok.className = "btn " + (isDanger ? "btn-danger-solid" : "btn-primary");
+            aksiConfirmTertunda = cb;
+            document.getElementById("modalConfirm").classList.add("open");
+        }
+        function eksekusiConfirm() { const cb = aksiConfirmTertunda; tutupModal("modalConfirm"); if (cb) cb(); }
+        function tutupModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("open");
+            if (id === "modalDownload") aksiDownloadTertunda = null;
+            if (id === "modalConfirm") aksiConfirmTertunda = null;
+        }
     </script>
 </body>
 </html>
